@@ -476,7 +476,7 @@
           <div class="svc-card">
             <div>
               <div class="svc-title">Residential &amp; Commercial Flat Glass</div>
-              <div class="svc-desc">Custom designs, solar tints, privacy shades, reflective, frosted, dusted &amp; decorative patterns ($125 minimum on flat-glass jobs)</div>
+              <div class="svc-desc">Residential from $12 / sq ft, Commercial +15% &bull; custom designs, solar tints, privacy, frost &amp; patterns ($125 minimum)</div>
             </div>
             <div class="svc-price">Starting at $12 / sq ft</div>
           </div>
@@ -560,6 +560,13 @@
 
         <div class="two-col">
           <div class="field">
+            <label for="flatPropertyType">Flat-Glass Property Type</label>
+            <select id="flatPropertyType" name="flatPropertyType">
+              <option value="residential">Residential (Base Rate)</option>
+              <option value="commercial">Commercial (+15% Rate)</option>
+            </select>
+          </div>
+          <div class="field">
             <label for="flatFilmStyle">Flat-Glass Film Style (if applicable)</label>
             <select id="flatFilmStyle" name="flatFilmStyle">
               <option value="12" data-label="Decorative Frost / Privacy ($12+/sq ft)">Decorative Frost / Privacy — Starting at $12 / sq ft</option>
@@ -568,10 +575,11 @@
               <option value="17" data-label="Custom Pattern / Specialty Design ($17+/sq ft)">Custom Pattern / Specialty Design — Starting at $17 / sq ft</option>
             </select>
           </div>
-          <div class="field">
-            <label for="flatSqFt">Flat-Glass Area (sq ft &bull; $125 min on flat-glass)</label>
-            <input type="number" id="flatSqFt" name="flatSqFt" min="0" step="1" value="0" />
-          </div>
+        </div>
+
+        <div class="field">
+          <label for="flatSqFt">Flat-Glass Area (sq ft &bull; $125 min on flat-glass)</label>
+          <input type="number" id="flatSqFt" name="flatSqFt" min="0" step="1" value="0" />
         </div>
 
         <div class="field">
@@ -605,7 +613,7 @@
           <div class="t-row"><span>Estimated Subtotal</span><span id="subtotalVal">$0</span></div>
           <div class="t-row"><span>Bundle Discount (15% on 2+ items)</span><span id="discountVal">-$0</span></div>
           <div class="t-grand"><span>Starting Estimate</span><span id="totalVal">$0</span></div>
-          <div class="scale-note">Estimate scales cleanly to the nearest $5 ($125 flat-glass minimum when area is entered). Exact quote confirmed after reviewing vehicle or glass specs.</div>
+          <div class="scale-note">Estimate scales cleanly to the nearest $5 ($125 flat-glass minimum when area is entered; Commercial +15%). Exact quote confirmed after reviewing vehicle or glass specs.</div>
         </div>
 
         <div class="notice ok" id="dateValidationBox">
@@ -785,6 +793,7 @@
       const svcChecks = Array.from(document.querySelectorAll(".svc-check"));
       const flatSvcCheck = document.getElementById("flatSvcCheck");
       const vehicleTierSelect = document.getElementById("vehicleTier");
+      const flatPropertyTypeSelect = document.getElementById("flatPropertyType");
       const flatFilmStyleSelect = document.getElementById("flatFilmStyle");
       const flatSqFtInput = document.getElementById("flatSqFt");
       const subtotalVal = document.getElementById("subtotalVal");
@@ -799,13 +808,16 @@
       function calculateEstimate() {
         const tierKey = vehicleTierSelect.value || "none";
         const rates = TIER_PRICING[tierKey] || TIER_PRICING.none;
-        const flatRate = Number(flatFilmStyleSelect.value) || 12;
+        const propType = flatPropertyTypeSelect.value || "residential";
+        const propMult = propType === "commercial" ? 1.15 : 1;
+        const baseFlatRate = Number(flatFilmStyleSelect.value) || 12;
+        const effectiveFlatRate = Math.round(baseFlatRate * propMult * 10) / 10;
         const sqft = Math.max(0, Number(flatSqFtInput.value) || 0);
 
         priceTintLabel.textContent = `From $${rates.tint}`;
         priceBrowLabel.textContent = `From $${rates.brow}`;
         pricePpfLabel.textContent = `From $${rates.ppf}`;
-        priceFlatLabel.textContent = `From $${flatRate} / sq ft`;
+        priceFlatLabel.textContent = `From $${effectiveFlatRate} / sq ft`;
 
         let selectedCount = 0;
         let subtotal = 0;
@@ -816,13 +828,14 @@
           selectedCount += 1;
           const name = cb.dataset.name;
           if (cb.dataset.flat === "true") {
-            const rawCost = flatRate * sqft;
+            const rawCost = effectiveFlatRate * sqft;
             const lineCost = sqft > 0 ? Math.max(FLAT_MIN_CHARGE, roundNice(rawCost)) : 0;
             const styleOption = flatFilmStyleSelect.options[flatFilmStyleSelect.selectedIndex];
-            const styleLabel = styleOption ? styleOption.dataset.label : `$${flatRate}/sq ft`;
+            const styleLabel = styleOption ? styleOption.dataset.label : `$${effectiveFlatRate}/sq ft`;
+            const propLabel = propType === "commercial" ? "Commercial" : "Residential";
             subtotal += lineCost;
             const minNote = sqft > 0 && rawCost < FLAT_MIN_CHARGE ? " ($125 min applied)" : "";
-            selectedNames.push(`${name} — ${styleLabel} (${sqft} sq ft = $${lineCost}${minNote})`);
+            selectedNames.push(`${name} [${propLabel}] — ${styleLabel} (${sqft} sq ft = $${lineCost}${minNote})`);
           } else {
             const svcType = cb.dataset.service;
             const itemPrice = rates[svcType] || 0;
@@ -853,6 +866,11 @@
       });
 
       vehicleTierSelect.addEventListener("change", calculateEstimate);
+      flatPropertyTypeSelect.addEventListener("change", () => {
+        const sqft = Math.max(0, Number(flatSqFtInput.value) || 0);
+        if (sqft > 0 && flatSvcCheck) flatSvcCheck.checked = true;
+        calculateEstimate();
+      });
       flatFilmStyleSelect.addEventListener("change", () => {
         const sqft = Math.max(0, Number(flatSqFtInput.value) || 0);
         if (sqft > 0 && flatSvcCheck) flatSvcCheck.checked = true;
@@ -874,6 +892,7 @@
         const details = document.getElementById("vehicleOrProject").value.trim();
         const tierKey = vehicleTierSelect.value;
         const tierText = vehicleTierSelect.options[vehicleTierSelect.selectedIndex].text;
+        const propText = flatPropertyTypeSelect.options[flatPropertyTypeSelect.selectedIndex].text;
         const est = calculateEstimate();
 
         const subject = encodeURIComponent(`Booking Request: ${name || "Client"} (${dateVal || "Flexible Date"})`);
@@ -887,6 +906,10 @@
 
         if (tierKey !== "none") {
           bodyLines.push(`Vehicle / Film Tier: ${tierText}`);
+        }
+
+        if (flatSvcCheck && flatSvcCheck.checked) {
+          bodyLines.push(`Flat-Glass Property Type: ${propText}`);
         }
 
         bodyLines.push(
