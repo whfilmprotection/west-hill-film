@@ -6,63 +6,55 @@
   <title>West Hill Film &amp; Protection | Regina Window Tint, Windshield PPF &amp; Flat Glass</title>
   <style>
     :root {
-      --bg: #0b0e14;
-      --surface: #121722;
-      --surface-2: #182030;
-      --border: #263147;
-      --text: #f3f6fb;
-      --muted: #9aa8bf;
+      --bg: #07090e;
+      --card: #0f141f;
+      --card-elev: #151c2b;
+      --line: #232d42;
+      --ink: #f5f8fc;
+      --sub: #98a6bd;
       --accent: #38bdf8;
-      --accent-2: #0284c7;
-      --danger-bg: rgba(239, 68, 68, 0.14);
-      --danger-border: rgba(248, 113, 113, 0.45);
-      --danger-text: #fca5a5;
+      --accent-soft: rgba(56, 189, 248, 0.14);
       --ok-bg: rgba(16, 185, 129, 0.14);
-      --ok-border: rgba(52, 211, 153, 0.45);
-      --ok-text: #6ee7b7;
-      --radius: 14px;
-      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --ok-line: rgba(52, 211, 153, 0.45);
+      --ok-ink: #6ee7b7;
+      --no-bg: rgba(239, 68, 68, 0.15);
+      --no-line: rgba(248, 113, 113, 0.45);
+      --no-ink: #fca5a5;
+      --radius: 16px;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.12), transparent 45%), var(--bg);
-      color: var(--text);
-      line-height: 1.55;
+      background:
+        radial-gradient(circle at 85% 0%, rgba(56, 189, 248, 0.14), transparent 42%),
+        radial-gradient(circle at 10% 15%, rgba(14, 165, 233, 0.08), transparent 36%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-text-size-adjust: 100%;
     }
 
-    a {
-      color: var(--accent);
-      text-decoration: none;
-    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
 
-    a:hover {
-      text-decoration: underline;
-    }
-
-    .container {
-      max-width: 1080px;
+    .wrap {
+      max-width: 1040px;
       margin: 0 auto;
-      padding: 20px 18px 64px;
+      padding: 16px 14px 56px;
     }
 
-    header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 16px 20px;
-      background: rgba(18, 23, 34, 0.9);
-      border: 1px solid var(--border);
+    .topbar {
+      background: rgba(15, 20, 31, 0.92);
+      border: 1px solid var(--line);
       border-radius: var(--radius);
-      backdrop-filter: blur(8px);
-      margin-bottom: 24px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
     .brand {
@@ -71,218 +63,169 @@
       gap: 12px;
     }
 
-    .crest {
-      width: 44px;
-      height: 44px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--surface-2), #0d131f);
+    .mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: linear-gradient(145deg, #1b2538, #0b0f17);
       border: 1px solid var(--accent);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 0.92rem;
       display: grid;
       place-items: center;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      color: var(--accent);
-      font-size: 15px;
       flex-shrink: 0;
     }
 
-    .brand-title {
-      font-weight: 700;
-      font-size: 1.05rem;
-      letter-spacing: 0.01em;
-    }
+    .brand-name { font-weight: 700; font-size: 1rem; }
+    .brand-meta { font-size: 0.82rem; color: var(--sub); }
 
-    .brand-sub {
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    .nav-links {
+    .nav {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
-      font-size: 0.92rem;
+      gap: 12px 16px;
+      font-size: 0.88rem;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
     }
 
-    .hero {
-      background: linear-gradient(145deg, rgba(24, 32, 48, 0.95), rgba(14, 19, 29, 0.96));
-      border: 1px solid var(--border);
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
       border-radius: var(--radius);
-      padding: 28px 22px;
-      box-shadow: var(--shadow);
-      margin-bottom: 24px;
+      padding: 18px 16px;
+      margin-bottom: 16px;
     }
 
-    .badge {
+    .pill {
       display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       color: var(--accent);
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      padding: 4px 10px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 189, 248, 0.35);
       border-radius: 999px;
-      margin-bottom: 12px;
+      padding: 4px 10px;
+      margin-bottom: 10px;
     }
 
     h1 {
-      margin: 0 0 10px;
-      font-size: clamp(1.65rem, 4vw, 2.35rem);
+      margin: 0 0 8px;
+      font-size: 1.55rem;
       line-height: 1.2;
     }
 
-    .hero p {
-      margin: 0 0 18px;
-      color: var(--muted);
-      max-width: 72ch;
+    h2 {
+      margin: 0 0 6px;
+      font-size: 1.18rem;
+      line-height: 1.25;
     }
 
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 11px 16px;
-      border-radius: 10px;
-      border: 1px solid transparent;
-      font-weight: 600;
-      font-size: 0.94rem;
-      cursor: pointer;
-      transition: 0.15s ease;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #06101a;
-    }
-
-    .btn-primary:hover {
-      background: #67cefa;
-      text-decoration: none;
-    }
-
-    .btn-secondary {
-      background: var(--surface-2);
-      color: var(--text);
-      border-color: var(--border);
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--accent);
-      text-decoration: none;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 20px;
-      margin-bottom: 24px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow);
-    }
-
-    .card h2 {
-      margin: 0 0 10px;
-      font-size: 1.25rem;
-    }
-
-    .card p {
-      margin: 0 0 12px;
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
-
-    .service-list {
-      list-style: none;
-      padding: 0;
-      margin: 14px 0 0;
-      display: grid;
-      gap: 10px;
-    }
-
-    .service-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 12px;
-      padding: 10px 12px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
+    .lead {
+      margin: 0 0 14px;
+      color: var(--sub);
       font-size: 0.92rem;
     }
 
-    .service-item strong {
-      display: block;
-      color: var(--text);
-    }
-
-    .service-item span.meta {
-      color: var(--muted);
-      font-size: 0.82rem;
-    }
-
-    .price {
-      font-weight: 700;
-      color: var(--accent);
-      white-space: nowrap;
-    }
-
-    .cal-header {
+    .actions {
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .btn-main {
+      background: var(--accent);
+      color: #05101a;
+    }
+
+    .btn-main:hover { text-decoration: none; filter: brightness(1.06); }
+
+    .btn-ghost {
+      background: var(--card-elev);
+      color: var(--ink);
+      border-color: var(--line);
+    }
+
+    .btn-ghost:hover { text-decoration: none; border-color: var(--accent); }
+
+    .svc-stack {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .svc-card {
+      background: var(--card-elev);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .svc-title { font-weight: 700; font-size: 0.94rem; }
+    .svc-desc { font-size: 0.82rem; color: var(--sub); margin-top: 2px; }
+    .svc-price { font-weight: 700; color: var(--accent); font-size: 0.92rem; white-space: nowrap; }
+
+    .cal-top {
+      display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
+      gap: 8px;
+      margin: 12px 0 10px;
     }
 
-    .cal-title {
-      font-weight: 700;
-      font-size: 1.05rem;
+    .cal-month { font-weight: 700; font-size: 1rem; }
+
+    .arrow-btn {
+      width: 38px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--card-elev);
+      color: var(--ink);
+      font-size: 1rem;
+      cursor: pointer;
     }
 
-    .cal-controls {
+    .chips {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
+      gap: 7px;
       margin-bottom: 12px;
     }
 
     .chip {
-      padding: 6px 11px;
+      padding: 6px 10px;
       border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 0.82rem;
+      border: 1px solid var(--line);
+      background: var(--card-elev);
+      color: var(--ink);
+      font-size: 0.78rem;
       cursor: pointer;
     }
 
-    .chip.active {
+    .chip.on {
       border-color: var(--accent);
-      background: rgba(56, 189, 248, 0.16);
+      background: var(--accent-soft);
       color: var(--accent);
       font-weight: 600;
     }
@@ -290,139 +233,75 @@
     .legend {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-bottom: 12px;
+      gap: 10px 14px;
+      font-size: 0.78rem;
+      color: var(--sub);
+      margin-bottom: 10px;
     }
 
-    .legend span {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .sq { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+    .sq-no { background: var(--no-bg); border: 1px solid var(--no-line); }
+    .sq-ok { background: var(--ok-bg); border: 1px solid var(--ok-line); }
+    .sq-sel { background: var(--accent-soft); border: 1px solid var(--accent); }
 
-    .dot {
-      width: 11px;
-      height: 11px;
-      border-radius: 3px;
-      display: inline-block;
-    }
-
-    .dot-blocked {
-      background: rgba(239, 68, 68, 0.35);
-      border: 1px solid #f87171;
-    }
-
-    .dot-open {
-      background: rgba(16, 185, 129, 0.25);
-      border: 1px solid #34d399;
-    }
-
-    .dot-selected {
-      background: rgba(56, 189, 248, 0.4);
-      border: 1px solid var(--accent);
-    }
-
-    .cal-grid {
+    .grid {
       display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 5px;
     }
 
     .dow {
       text-align: center;
-      font-size: 0.76rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      color: var(--muted);
+      color: var(--sub);
       padding: 4px 0;
     }
 
-    .day-btn {
-      min-height: 52px;
+    .day {
+      min-height: 48px;
       border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
+      border: 1px solid var(--line);
+      background: var(--card-elev);
+      color: var(--ink);
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 4px 2px;
-      font-size: 0.86rem;
+      padding: 3px 1px;
+      font-size: 0.84rem;
     }
 
-    .day-btn.empty {
-      background: transparent;
-      border-color: transparent;
-      cursor: default;
-    }
+    .day.blank { background: transparent; border-color: transparent; cursor: default; }
+    .day.no { background: var(--no-bg); border-color: var(--no-line); color: var(--no-ink); }
+    .day.ok { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok-ink); }
+    .day.sel { outline: 2px solid var(--accent); color: #fff; }
+    .day-sub { font-size: 0.62rem; margin-top: 1px; }
 
-    .day-btn.blocked {
-      background: var(--danger-bg);
-      border-color: var(--danger-border);
-      color: var(--danger-text);
-    }
-
-    .day-btn.open {
-      background: var(--ok-bg);
-      border-color: var(--ok-border);
-      color: var(--ok-text);
-    }
-
-    .day-btn.selected {
-      outline: 2px solid var(--accent);
-      background: rgba(56, 189, 248, 0.22);
-      color: #ffffff;
-    }
-
-    .shift-tag {
-      font-size: 0.65rem;
-      opacity: 0.9;
-      margin-top: 2px;
-    }
-
-    .status-box {
+    .notice {
       margin-top: 12px;
       padding: 10px 12px;
       border-radius: 10px;
-      font-size: 0.88rem;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
+      font-size: 0.85rem;
+      border: 1px solid var(--line);
+      background: var(--card-elev);
     }
 
-    .status-box.warn {
-      background: var(--danger-bg);
-      border-color: var(--danger-border);
-      color: var(--danger-text);
-    }
+    .notice.ok { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok-ink); }
+    .notice.no { background: var(--no-bg); border-color: var(--no-line); color: var(--no-ink); }
 
-    .status-box.ok {
-      background: var(--ok-bg);
-      border-color: var(--ok-border);
-      color: var(--ok-text);
-    }
-
-    .form-group {
-      margin-bottom: 12px;
-    }
-
-    label {
-      display: block;
-      font-size: 0.86rem;
-      font-weight: 600;
-      margin-bottom: 5px;
-      color: var(--text);
-    }
+    .field { margin-bottom: 12px; }
+    label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 5px; }
 
     input, select, textarea {
       width: 100%;
       padding: 10px 12px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--card-elev);
+      color: var(--ink);
       font-size: 0.92rem;
       font-family: inherit;
     }
@@ -432,88 +311,94 @@
       border-color: var(--accent);
     }
 
-    .checkbox-grid {
-      display: grid;
-      gap: 8px;
-      margin-top: 6px;
-    }
+    .check-list { display: grid; gap: 8px; }
 
-    .check-row {
+    .check-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 9px 11px;
-      border-radius: 9px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--card-elev);
+      border: 1px solid var(--line);
       font-size: 0.88rem;
     }
 
-    .check-row label {
+    .check-item label {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
       margin: 0;
       font-weight: 500;
       cursor: pointer;
     }
 
-    .check-row input[type="checkbox"] {
-      width: auto;
-      margin: 0;
+    .check-item input[type="checkbox"] { width: auto; margin: 0; }
+
+    .totals {
+      background: var(--card-elev);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      font-size: 0.88rem;
     }
 
-    .summary-box {
-      padding: 14px;
-      border-radius: 10px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      margin-bottom: 14px;
-      font-size: 0.9rem;
-    }
-
-    .summary-line {
+    .t-row {
       display: flex;
       justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
       margin-bottom: 6px;
-      color: var(--muted);
+      color: var(--sub);
     }
 
-    .summary-total {
+    .t-row span:last-child { white-space: nowrap; flex-shrink: 0; }
+
+    .t-grand {
       display: flex;
       justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
       padding-top: 8px;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid var(--line);
       font-weight: 700;
-      font-size: 1rem;
-      color: var(--text);
+      font-size: 0.98rem;
+      color: var(--ink);
     }
 
     footer {
-      margin-top: 28px;
-      padding: 18px 20px;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.86rem;
+      padding: 14px 4px;
+      color: var(--sub);
+      font-size: 0.82rem;
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 12px;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    @media (min-width: 760px) {
+      .wrap { padding: 24px 20px 64px; }
+      .topbar { flex-direction: row; align-items: center; justify-content: space-between; }
+      .nav { border-top: 0; padding-top: 0; }
+      .actions { flex-direction: row; }
+      .btn { width: auto; }
+      .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+      footer { flex-direction: row; justify-content: space-between; align-items: center; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
+  <div class="wrap">
+    <header class="topbar">
       <div class="brand">
-        <div class="crest" aria-hidden="true">WH</div>
+        <div class="mark" aria-hidden="true">WH</div>
         <div>
-          <div class="brand-title">West Hill Film &amp; Protection</div>
-          <div class="brand-sub">West Hill, Regina, SK &bull; Appointment Only</div>
+          <div class="brand-name">West Hill Film &amp; Protection</div>
+          <div class="brand-meta">West Hill, Regina, SK &bull; Appointment Only</div>
         </div>
       </div>
-      <nav class="nav-links" aria-label="Primary navigation">
+      <nav class="nav" aria-label="Main navigation">
         <a href="#services">Services</a>
         <a href="#availability">Availability</a>
         <a href="#booking">Request Booking</a>
@@ -521,194 +406,182 @@
       </nav>
     </header>
 
-    <section class="hero">
-      <span class="badge">West Hill, Regina &bull; By Appointment Only</span>
+    <section class="panel">
+      <span class="pill">West Hill, Regina &bull; By Appointment Only</span>
       <h1>Precision Film &amp; Protection for Vehicles &amp; Windows</h1>
-      <p>
+      <p class="lead">
         Sole proprietorship operated by Austin Strauss in West Hill, Regina, SK. Specializing in rear-window automotive tint,
-        Saskatchewan highway windshield PPF, and residential/commercial flat-glass films. Exact studio bay details are shared
+        Saskatchewan highway windshield PPF, and residential/commercial flat-glass films. Exact studio bay location is shared
         only after an appointment is confirmed.
       </p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#booking">Check Dates &amp; Request Quote</a>
-        <a class="btn btn-secondary" href="mailto:whfilmprotection@gmail.com?subject=West%20Hill%20Film%20%26%20Protection%20Inquiry">
+      <div class="actions">
+        <a class="btn btn-main" href="#booking">Check Dates &amp; Request Quote</a>
+        <a class="btn btn-ghost" href="mailto:whfilmprotection@gmail.com?subject=West%20Hill%20Film%20%26%20Protection%20Inquiry">
           Email whfilmprotection@gmail.com
         </a>
       </div>
     </section>
 
-    <div class="grid-2" id="services">
-      <section class="card">
+    <div class="two-col">
+      <section class="panel" id="services">
         <h2>Services &amp; Starting Estimates</h2>
-        <p>
-          All work is scheduled around operator shift rotations. Multi-service bundles receive a 10% package discount in the
-          estimator.
+        <p class="lead">
+          Scheduled around operator shift rotations. Multi-service bundles receive a 10% package discount in the estimator.
         </p>
-        <ul class="service-list">
-          <li class="service-item">
+        <div class="svc-stack">
+          <div class="svc-card">
             <div>
-              <strong>Rear-Window Automotive Tint</strong>
-              <span class="meta">Rear glass &amp; rear side windows (no front side or windshield tint)</span>
+              <div class="svc-title">Rear-Window Automotive Tint</div>
+              <div class="svc-desc">Rear glass &amp; rear side windows (no front side or windshield tint)</div>
             </div>
-            <span class="price">$240</span>
-          </li>
-          <li class="service-item">
-            <div>
-              <strong>Exterior Windshield PPF</strong>
-              <span class="meta">Impact &amp; stone-chip protection built for SK highways</span>
-            </div>
-            <span class="price">$320</span>
-          </li>
-          <li class="service-item">
-            <div>
-              <strong>Silver Reflective Flat Glass</strong>
-              <span class="meta">Solar heat &amp; glare reduction for residential/commercial glass</span>
-            </div>
-            <span class="price">$18 / sq ft</span>
-          </li>
-          <li class="service-item">
-            <div>
-              <strong>Decorative Frost Flat Glass</strong>
-              <span class="meta">Privacy &amp; diffused daylight for entryways, baths &amp; offices</span>
-            </div>
-            <span class="price">$15 / sq ft</span>
-          </li>
-        </ul>
-      </section>
-
-      <section class="card" id="availability">
-        <div class="cal-header">
-          <div>
-            <h2 style="margin-bottom:2px;">Shift-Aware Availability</h2>
-            <span class="brand-sub">Perpetual 9-day rotation (2 Day + 2 Night grey shifts, 5 days off)</span>
+            <div class="svc-price">$240</div>
           </div>
-          <div class="cal-controls">
-            <button type="button" class="btn btn-secondary" id="prevMonthBtn" aria-label="Previous month">&larr;</button>
-            <span class="cal-title" id="monthLabel">December 2026</span>
-            <button type="button" class="btn btn-secondary" id="nextMonthBtn" aria-label="Next month">&rarr;</button>
+          <div class="svc-card">
+            <div>
+              <div class="svc-title">Exterior Windshield PPF</div>
+              <div class="svc-desc">Impact &amp; stone-chip protection built for SK highways</div>
+            </div>
+            <div class="svc-price">$320</div>
+          </div>
+          <div class="svc-card">
+            <div>
+              <div class="svc-title">Silver Reflective Flat Glass</div>
+              <div class="svc-desc">Solar heat &amp; glare reduction for residential/commercial glass</div>
+            </div>
+            <div class="svc-price">$18 / sq ft</div>
+          </div>
+          <div class="svc-card">
+            <div>
+              <div class="svc-title">Decorative Frost Flat Glass</div>
+              <div class="svc-desc">Privacy &amp; diffused daylight for entryways, baths &amp; offices</div>
+            </div>
+            <div class="svc-price">$15 / sq ft</div>
           </div>
         </div>
+      </section>
 
-        <div class="chip-row">
+      <section class="panel" id="availability">
+        <h2>Shift-Aware Availability</h2>
+        <p class="lead">Perpetual 9-day rotation (2 Day + 2 Night grey shifts, 5 days off)</p>
+
+        <div class="cal-top">
+          <button type="button" class="arrow-btn" id="prevMonthBtn" aria-label="Previous month">&larr;</button>
+          <span class="cal-month" id="monthLabel">December 2026</span>
+          <button type="button" class="arrow-btn" id="nextMonthBtn" aria-label="Next month">&rarr;</button>
+        </div>
+
+        <div class="chips">
           <button type="button" class="chip" data-jump="2026-12">Dec 2026</button>
           <button type="button" class="chip" data-jump="2027-01">Jan 2027</button>
           <button type="button" class="chip" data-jump="2027-02">Feb 2027</button>
-          <button type="button" class="chip active" id="presetGreyBtn">My Grey Shifts (2D/2N): Active</button>
-          <button type="button" class="chip" id="clearOverridesBtn">Reset Manual Overrides</button>
+          <button type="button" class="chip on" id="presetGreyBtn">2D/2N Grey Shifts: On</button>
+          <button type="button" class="chip" id="clearOverridesBtn">Reset Overrides</button>
         </div>
 
         <div class="legend">
-          <span><i class="dot dot-blocked"></i> Unavailable (2D/2N Shift or Override)</span>
-          <span><i class="dot dot-open"></i> Available to Request</span>
-          <span><i class="dot dot-selected"></i> Selected Date</span>
+          <span class="legend-item"><i class="sq sq-no"></i> Unavailable</span>
+          <span class="legend-item"><i class="sq sq-ok"></i> Available</span>
+          <span class="legend-item"><i class="sq sq-sel"></i> Selected</span>
         </div>
 
-        <div class="cal-grid" id="calendarGrid" role="grid" aria-label="Availability calendar"></div>
+        <div class="grid" id="calendarGrid" role="grid" aria-label="Availability calendar"></div>
 
-        <div class="status-box" id="calendarStatus">
-          Tap any available date to select it for your booking request, or tap a date to toggle a manual override.
+        <div class="notice" id="calendarStatus">
+          Tap any available date to select it for your booking request.
         </div>
       </section>
     </div>
 
-    <section class="card" id="booking">
+    <section class="panel" id="booking">
       <h2>Service Estimator &amp; Booking Request</h2>
-      <p>
-        Select services, enter an estimated square footage if adding architectural flat glass, and choose an open date.
-        Requests send directly to <strong>whfilmprotection@gmail.com</strong>.
+      <p class="lead">
+        Select services, enter square footage if adding flat glass, and pick an open date. Requests go to
+        <strong>whfilmprotection@gmail.com</strong>.
       </p>
 
       <form id="bookingForm">
-        <div class="grid-2" style="margin-bottom:0; gap:14px;">
-          <div class="form-group">
+        <div class="two-col">
+          <div class="field">
             <label for="clientName">Your Name</label>
             <input type="text" id="clientName" name="clientName" placeholder="Full name" required />
           </div>
-          <div class="form-group">
+          <div class="field">
             <label for="clientEmail">Your Email or Phone</label>
             <input type="text" id="clientEmail" name="clientEmail" placeholder="you@example.com or 306-555-0199" required />
           </div>
         </div>
 
-        <div class="grid-2" style="margin-bottom:0; gap:14px;">
-          <div class="form-group">
+        <div class="two-col">
+          <div class="field">
             <label for="preferredDate">Preferred Date (YYYY-MM-DD)</label>
             <input type="date" id="preferredDate" name="preferredDate" required />
           </div>
-          <div class="form-group">
+          <div class="field">
             <label for="flatSqFt">Flat-Glass Area (sq ft, if applicable)</label>
             <input type="number" id="flatSqFt" name="flatSqFt" min="0" step="1" value="0" />
           </div>
         </div>
 
-        <div class="form-group">
+        <div class="field">
           <label>Select Services</label>
-          <div class="checkbox-grid">
-            <div class="check-row">
+          <div class="check-list">
+            <div class="check-item">
               <label><input type="checkbox" class="svc-check" data-price="240" data-name="Rear-Window Automotive Tint" checked /> Rear-Window Automotive Tint</label>
-              <span class="price">$240</span>
+              <span class="svc-price">$240</span>
             </div>
-            <div class="check-row">
+            <div class="check-item">
               <label><input type="checkbox" class="svc-check" data-price="320" data-name="Exterior Windshield PPF" /> Exterior Windshield PPF</label>
-              <span class="price">$320</span>
+              <span class="svc-price">$320</span>
             </div>
-            <div class="check-row">
+            <div class="check-item">
               <label><input type="checkbox" class="svc-check" data-rate="18" data-unit="sqft" data-name="Silver Reflective Flat Glass" /> Silver Reflective Flat Glass</label>
-              <span class="price">$18 / sq ft</span>
+              <span class="svc-price">$18 / sq ft</span>
             </div>
-            <div class="check-row">
+            <div class="check-item">
               <label><input type="checkbox" class="svc-check" data-rate="15" data-unit="sqft" data-name="Decorative Frost Flat Glass" /> Decorative Frost Flat Glass</label>
-              <span class="price">$15 / sq ft</span>
+              <span class="svc-price">$15 / sq ft</span>
             </div>
           </div>
         </div>
 
-        <div class="form-group">
+        <div class="field">
           <label for="vehicleOrProject">Vehicle Year/Make/Model or Window Details</label>
-          <textarea id="vehicleOrProject" name="vehicleOrProject" rows="3" placeholder="Example: 2025 sedan rear glass + windshield PPF, or 3 basement/entryway windows..."></textarea>
+          <textarea id="vehicleOrProject" name="vehicleOrProject" rows="3" placeholder="Example: Rear glass tint + windshield PPF, or residential/commercial window sizes..."></textarea>
         </div>
 
-        <div class="summary-box" aria-live="polite">
-          <div class="summary-line"><span>Subtotal</span><span id="subtotalVal">$240</span></div>
-          <div class="summary-line"><span>Multi-Service Bundle Discount (10% on 2+ items)</span><span id="discountVal">-$0</span></div>
-          <div class="summary-total"><span>Estimated Total</span><span id="totalVal">$240</span></div>
+        <div class="totals" aria-live="polite">
+          <div class="t-row"><span>Subtotal</span><span id="subtotalVal">$240</span></div>
+          <div class="t-row"><span>Bundle Discount (10% on 2+ items)</span><span id="discountVal">-$0</span></div>
+          <div class="t-grand"><span>Estimated Total</span><span id="totalVal">$240</span></div>
         </div>
 
-        <div class="status-box ok" id="dateValidationBox">
+        <div class="notice ok" id="dateValidationBox">
           Select a date to verify availability against the 2D/2N shift schedule.
         </div>
 
-        <div class="hero-actions" style="margin-top:14px;">
-          <button type="submit" class="btn btn-primary">Compose Booking Email to whfilmprotection@gmail.com</button>
-          <button type="button" class="btn btn-secondary" id="copyEmailBtn">Copy Business Email</button>
+        <div class="actions" style="margin-top:12px;">
+          <button type="submit" class="btn btn-main">Compose Booking Email to whfilmprotection@gmail.com</button>
+          <button type="button" class="btn btn-ghost" id="copyEmailBtn">Copy Business Email</button>
         </div>
       </form>
     </section>
 
     <footer>
-      <div>
-        <strong>West Hill Film &amp; Protection</strong> &bull; Sole Proprietorship (Austin Strauss) &bull; West Hill, Regina, SK
-      </div>
-      <div>
-        Exact studio bay location provided upon booking confirmation &bull;
-        <a href="mailto:whfilmprotection@gmail.com">whfilmprotection@gmail.com</a>
-      </div>
+      <div><strong>West Hill Film &amp; Protection</strong> &bull; Sole Proprietorship (Austin Strauss) &bull; West Hill, Regina, SK</div>
+      <div>Exact studio bay location provided upon booking confirmation &bull; <a href="mailto:whfilmprotection@gmail.com">whfilmprotection@gmail.com</a></div>
     </footer>
   </div>
 
   <script>
     (function () {
-      // Perpetual 9-day cycle:
-      // Index 0 = Day shift, Index 1 = Day shift, Index 2 = Night shift, Index 3 = Night shift, Indices 4..8 = Off (5 days)
-      // Anchored to 2026-12-01 (Day shift = index 0) -> matches Dec 1-3, 9-12, 18-21, 27-30; Jan 2027; Feb 2027+.
       const CYCLE_ANCHOR_UTC = Date.UTC(2026, 11, 1);
       const MS_PER_DAY = 86400000;
 
       let viewYear = 2026;
-      let viewMonth = 11; // 0-indexed: 11 = December
+      let viewMonth = 11;
       let greyPresetActive = true;
       let selectedDateStr = "";
-      const manualOverrides = new Map(); // dateStr -> "blocked" | "open"
+      const manualOverrides = new Map();
 
       const monthNames = [
         "January", "February", "March", "April", "May", "June",
@@ -716,19 +589,13 @@
       ];
       const dows = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
-      function pad(n) {
-        return String(n).padStart(2, "0");
-      }
-
-      function formatDateStr(y, m, d) {
-        return `${y}-${pad(m + 1)}-${pad(d)}`;
-      }
+      function pad(n) { return String(n).padStart(2, "0"); }
+      function formatDateStr(y, m, d) { return `${y}-${pad(m + 1)}-${pad(d)}`; }
 
       function getGreyShiftType(y, m, d) {
-        const utc = Date.UTC(y, m, d);
-        const diffDays = Math.floor((utc - CYCLE_ANCHOR_UTC) / MS_PER_DAY);
-        const mod = ((diffDays % 9) + 9) % 9;
         if (!greyPresetActive) return null;
+        const diffDays = Math.floor((Date.UTC(y, m, d) - CYCLE_ANCHOR_UTC) / MS_PER_DAY);
+        const mod = ((diffDays % 9) + 9) % 9;
         if (mod === 0 || mod === 1) return "Day";
         if (mod === 2 || mod === 3) return "Night";
         return null;
@@ -736,18 +603,14 @@
 
       function isDateBlocked(y, m, d) {
         const dateStr = formatDateStr(y, m, d);
-        if (manualOverrides.has(dateStr)) {
-          return manualOverrides.get(dateStr) === "blocked";
-        }
+        if (manualOverrides.has(dateStr)) return manualOverrides.get(dateStr) === "blocked";
         return getGreyShiftType(y, m, d) !== null;
       }
 
       function getDateReason(y, m, d) {
         const dateStr = formatDateStr(y, m, d);
         if (manualOverrides.has(dateStr)) {
-          return manualOverrides.get(dateStr) === "blocked"
-            ? "Blocked via manual override"
-            : "Marked available via manual override";
+          return manualOverrides.get(dateStr) === "blocked" ? "Blocked via manual override" : "Marked available via manual override";
         }
         const shift = getGreyShiftType(y, m, d);
         if (shift) return `Blocked: ${shift} shift (2D/2N rotation)`;
@@ -763,7 +626,7 @@
       function updateDateValidation() {
         const val = dateInput.value;
         if (!val) {
-          dateValidationBox.className = "status-box";
+          dateValidationBox.className = "notice";
           dateValidationBox.textContent = "Select a date to verify availability against the 2D/2N shift schedule.";
           return;
         }
@@ -774,10 +637,10 @@
         const reason = getDateReason(y, mo - 1, day);
 
         if (blocked) {
-          dateValidationBox.className = "status-box warn";
+          dateValidationBox.className = "notice no";
           dateValidationBox.textContent = `${val} is unavailable (${reason}). Please pick an open off-shift date.`;
         } else {
-          dateValidationBox.className = "status-box ok";
+          dateValidationBox.className = "notice ok";
           dateValidationBox.textContent = `${val} is open (${reason}).`;
         }
       }
@@ -798,7 +661,7 @@
 
         for (let i = 0; i < firstDayOfWeek; i++) {
           const empty = document.createElement("div");
-          empty.className = "day-btn empty";
+          empty.className = "day blank";
           empty.setAttribute("aria-hidden", "true");
           calendarGrid.appendChild(empty);
         }
@@ -809,7 +672,7 @@
           const shift = getGreyShiftType(viewYear, viewMonth, day);
           const btn = document.createElement("button");
           btn.type = "button";
-          btn.className = `day-btn ${blocked ? "blocked" : "open"}${selectedDateStr === dateStr ? " selected" : ""}`;
+          btn.className = `day ${blocked ? "no" : "ok"}${selectedDateStr === dateStr ? " sel" : ""}`;
           btn.setAttribute("aria-label", `${dateStr}, ${blocked ? "Unavailable" : "Available"}`);
 
           const numSpan = document.createElement("span");
@@ -817,7 +680,7 @@
           btn.appendChild(numSpan);
 
           const tagSpan = document.createElement("span");
-          tagSpan.className = "shift-tag";
+          tagSpan.className = "day-sub";
           if (manualOverrides.has(dateStr)) {
             tagSpan.textContent = manualOverrides.get(dateStr) === "blocked" ? "X (Man)" : "Open (Man)";
           } else if (shift) {
@@ -831,11 +694,11 @@
             selectedDateStr = dateStr;
             if (!blocked) {
               dateInput.value = dateStr;
-              calendarStatus.className = "status-box ok";
+              calendarStatus.className = "notice ok";
               calendarStatus.textContent = `Selected ${dateStr} (${getDateReason(viewYear, viewMonth, day)}).`;
             } else {
-              calendarStatus.className = "status-box warn";
-              calendarStatus.textContent = `${dateStr} is currently X'd out (${getDateReason(viewYear, viewMonth, day)}).`;
+              calendarStatus.className = "notice no";
+              calendarStatus.textContent = `${dateStr} is unavailable (${getDateReason(viewYear, viewMonth, day)}).`;
             }
             updateDateValidation();
             renderCalendar();
@@ -846,25 +709,19 @@
 
         document.querySelectorAll("[data-jump]").forEach((chip) => {
           const [jy, jm] = chip.getAttribute("data-jump").split("-").map(Number);
-          chip.classList.toggle("active", jy === viewYear && jm - 1 === viewMonth);
+          chip.classList.toggle("on", jy === viewYear && jm - 1 === viewMonth);
         });
       }
 
       document.getElementById("prevMonthBtn").addEventListener("click", () => {
         viewMonth -= 1;
-        if (viewMonth < 0) {
-          viewMonth = 11;
-          viewYear -= 1;
-        }
+        if (viewMonth < 0) { viewMonth = 11; viewYear -= 1; }
         renderCalendar();
       });
 
       document.getElementById("nextMonthBtn").addEventListener("click", () => {
         viewMonth += 1;
-        if (viewMonth > 11) {
-          viewMonth = 0;
-          viewYear += 1;
-        }
+        if (viewMonth > 11) { viewMonth = 0; viewYear += 1; }
         renderCalendar();
       });
 
@@ -880,17 +737,15 @@
       const presetGreyBtn = document.getElementById("presetGreyBtn");
       presetGreyBtn.addEventListener("click", () => {
         greyPresetActive = !greyPresetActive;
-        presetGreyBtn.classList.toggle("active", greyPresetActive);
-        presetGreyBtn.textContent = greyPresetActive
-          ? "My Grey Shifts (2D/2N): Active"
-          : "My Grey Shifts (2D/2N): Off";
+        presetGreyBtn.classList.toggle("on", greyPresetActive);
+        presetGreyBtn.textContent = greyPresetActive ? "2D/2N Grey Shifts: On" : "2D/2N Grey Shifts: Off";
         updateDateValidation();
         renderCalendar();
       });
 
       document.getElementById("clearOverridesBtn").addEventListener("click", () => {
         manualOverrides.clear();
-        calendarStatus.className = "status-box";
+        calendarStatus.className = "notice";
         calendarStatus.textContent = "Manual overrides cleared. Showing perpetual 2D/2N grey shift pattern.";
         updateDateValidation();
         renderCalendar();
@@ -907,7 +762,6 @@
         renderCalendar();
       });
 
-      // Estimator calculation
       const svcChecks = Array.from(document.querySelectorAll(".svc-check"));
       const flatSqFtInput = document.getElementById("flatSqFt");
       const subtotalVal = document.getElementById("subtotalVal");
@@ -948,7 +802,6 @@
       svcChecks.forEach((cb) => cb.addEventListener("change", calculateEstimate));
       flatSqFtInput.addEventListener("input", calculateEstimate);
 
-      // Booking form -> pre-filled mailto to whfilmprotection@gmail.com
       document.getElementById("bookingForm").addEventListener("submit", (e) => {
         e.preventDefault();
         const name = document.getElementById("clientName").value.trim();
@@ -970,8 +823,7 @@
           "",
           "Note: Studio bay location in West Hill, Regina is shared upon confirmation."
         ];
-        const body = encodeURIComponent(bodyLines.join("\n"));
-        window.location.href = `mailto:whfilmprotection@gmail.com?subject=${subject}&body=${body}`;
+        window.location.href = `mailto:whfilmprotection@gmail.com?subject=${subject}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
       });
 
       document.getElementById("copyEmailBtn").addEventListener("click", () => {
