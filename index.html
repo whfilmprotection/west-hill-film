@@ -603,7 +603,7 @@
           <div class="t-row"><span>Estimated Subtotal</span><span id="subtotalVal">$240</span></div>
           <div class="t-row"><span>Bundle Discount (10% on 2+ items)</span><span id="discountVal">-$0</span></div>
           <div class="t-grand"><span>Starting Estimate</span><span id="totalVal">$240</span></div>
-          <div class="scale-note">Estimate scales with selected size/tier. Exact quote confirmed after reviewing vehicle or glass specs.</div>
+          <div class="scale-note">Estimate scales cleanly to the nearest $5. Exact quote confirmed after reviewing vehicle or glass specs.</div>
         </div>
 
         <div class="notice ok" id="dateValidationBox">
@@ -641,6 +641,7 @@
 
       function pad(n) { return String(n).padStart(2, "0"); }
       function formatDateStr(y, m, d) { return `${y}-${pad(m + 1)}-${pad(d)}`; }
+      function roundNice(val) { return Math.round(val / 5) * 5; }
 
       function isDateUnavailable(y, m, d) {
         const diffDays = Math.floor((Date.UTC(y, m, d) - CYCLE_ANCHOR_UTC) / MS_PER_DAY);
@@ -786,9 +787,9 @@
         const flatRate = Number(flatFilmStyleSelect.value) || 15;
         const sqft = Math.max(0, Number(flatSqFtInput.value) || 0);
 
-        const scaledTint = Math.round(240 * scale);
-        const scaledBrow = Math.round(85 * scale);
-        const scaledPpf = Math.round(320 * scale);
+        const scaledTint = roundNice(240 * scale);
+        const scaledBrow = roundNice(85 * scale);
+        const scaledPpf = roundNice(320 * scale);
 
         priceTintLabel.textContent = `From $${scaledTint}`;
         priceBrowLabel.textContent = `From $${scaledBrow}`;
@@ -804,20 +805,20 @@
           selectedCount += 1;
           const name = cb.dataset.name;
           if (cb.dataset.flat === "true") {
-            const lineCost = Math.round(flatRate * sqft);
+            const lineCost = roundNice(flatRate * sqft);
             const styleOption = flatFilmStyleSelect.options[flatFilmStyleSelect.selectedIndex];
             const styleLabel = styleOption ? styleOption.dataset.label : `$${flatRate}/sq ft`;
             subtotal += lineCost;
             selectedNames.push(`${name} — ${styleLabel} (${sqft} sq ft = $${lineCost})`);
           } else {
             const base = Number(cb.dataset.base || 0);
-            const scaledPrice = Math.round(base * scale);
+            const scaledPrice = roundNice(base * scale);
             subtotal += scaledPrice;
             selectedNames.push(`${name} (Est. $${scaledPrice})`);
           }
         });
 
-        const discount = selectedCount >= 2 ? Math.round(subtotal * 0.1) : 0;
+        const discount = selectedCount >= 2 ? roundNice(subtotal * 0.1) : 0;
         const total = subtotal - discount;
 
         subtotalVal.textContent = `$${subtotal}`;
