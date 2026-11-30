@@ -449,7 +449,7 @@
         <h2>Services &amp; Scaled Starting Prices</h2>
         <p class="lead">
           Pricing scales by body style, glass curvature, film grade, and custom design complexity. Multi-service bundles
-          receive a 10% package discount.
+          receive a 15% package discount.
         </p>
         <div class="svc-stack">
           <div class="svc-card">
@@ -553,7 +553,7 @@
               <option value="truck">Pickup Truck (Flat Rear Glass &bull; Tint from $220)</option>
               <option value="suv">SUV / Crossover / Hatchback (Tint from $250)</option>
               <option value="sedan">Sedan / Coupe (Sloped Rear Glass &bull; Tint from $280)</option>
-              <option value="premium">Premium Ceramic / Specialty Film Upgrade</option>
+              <option value="ceramic">Ceramic / Specialty Film Upgrade (+20%)</option>
             </select>
           </div>
         </div>
@@ -590,7 +590,7 @@
               <span class="svc-price" id="pricePpfLabel">From $320</span>
             </div>
             <div class="check-item">
-              <label><input type="checkbox" class="svc-check" data-flat="true" data-name="Residential / Commercial Flat Glass" /> Residential / Commercial Flat Glass</label>
+              <label><input type="checkbox" id="flatSvcCheck" class="svc-check" data-flat="true" data-name="Residential / Commercial Flat Glass" /> Residential / Commercial Flat Glass</label>
               <span class="svc-price" id="priceFlatLabel">From $15 / sq ft</span>
             </div>
           </div>
@@ -603,7 +603,7 @@
 
         <div class="totals" aria-live="polite">
           <div class="t-row"><span>Estimated Subtotal</span><span id="subtotalVal">$0</span></div>
-          <div class="t-row"><span>Bundle Discount (10% on 2+ items)</span><span id="discountVal">-$0</span></div>
+          <div class="t-row"><span>Bundle Discount (15% on 2+ items)</span><span id="discountVal">-$0</span></div>
           <div class="t-grand"><span>Starting Estimate</span><span id="totalVal">$0</span></div>
           <div class="scale-note">Estimate scales cleanly to the nearest $5. Exact quote confirmed after reviewing vehicle or glass specs.</div>
         </div>
@@ -641,13 +641,13 @@
       ];
       const dows = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
-      // Clean $5-increment pricing by vehicle type / film tier
+      // Clean $5-increment pricing by vehicle type / film tier (Ceramic / Specialty is +20%)
       const TIER_PRICING = {
         none:    { tint: 220, brow: 85,  ppf: 320 },
         truck:   { tint: 220, brow: 85,  ppf: 350 },
         suv:     { tint: 250, brow: 85,  ppf: 350 },
         sedan:   { tint: 280, brow: 85,  ppf: 320 },
-        premium: { tint: 320, brow: 100, ppf: 380 }
+        ceramic: { tint: 265, brow: 100, ppf: 385 }
       };
 
       function pad(n) { return String(n).padStart(2, "0"); }
@@ -781,6 +781,7 @@
       });
 
       const svcChecks = Array.from(document.querySelectorAll(".svc-check"));
+      const flatSvcCheck = document.getElementById("flatSvcCheck");
       const vehicleTierSelect = document.getElementById("vehicleTier");
       const flatFilmStyleSelect = document.getElementById("flatFilmStyle");
       const flatSqFtInput = document.getElementById("flatSqFt");
@@ -826,7 +827,7 @@
           }
         });
 
-        const discount = selectedCount >= 2 ? roundNice(subtotal * 0.1) : 0;
+        const discount = selectedCount >= 2 ? roundNice(subtotal * 0.15) : 0;
         const total = subtotal - discount;
 
         subtotalVal.textContent = `$${subtotal}`;
@@ -848,8 +849,18 @@
       });
 
       vehicleTierSelect.addEventListener("change", calculateEstimate);
-      flatFilmStyleSelect.addEventListener("change", calculateEstimate);
-      flatSqFtInput.addEventListener("input", calculateEstimate);
+      flatFilmStyleSelect.addEventListener("change", () => {
+        const sqft = Math.max(0, Number(flatSqFtInput.value) || 0);
+        if (sqft > 0 && flatSvcCheck) flatSvcCheck.checked = true;
+        calculateEstimate();
+      });
+      flatSqFtInput.addEventListener("input", () => {
+        const sqft = Math.max(0, Number(flatSqFtInput.value) || 0);
+        if (sqft > 0 && flatSvcCheck) {
+          flatSvcCheck.checked = true;
+        }
+        calculateEstimate();
+      });
 
       document.getElementById("bookingForm").addEventListener("submit", (e) => {
         e.preventDefault();
@@ -876,7 +887,7 @@
 
         bodyLines.push(
           `Services: ${est.selectedNames.length ? est.selectedNames.join(", ") : "None selected"}`,
-          `Starting Estimate: $${est.total} (Subtotal $${est.subtotal}, 10% Bundle Discount -$${est.discount})`,
+          `Starting Estimate: $${est.total} (Subtotal $${est.subtotal}, 15% Bundle Discount -$${est.discount})`,
           `Vehicle / Window Details: ${details || "None provided"}`,
           "",
           "Note: Studio bay location in West Hill, Regina is shared upon confirmation."
