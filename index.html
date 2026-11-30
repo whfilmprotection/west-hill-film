@@ -308,7 +308,44 @@
     .notice.ok { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok-ink); }
     .notice.no { background: var(--no-bg); border-color: var(--no-line); color: var(--no-ink); }
 
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .mode-btn {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--card-elev);
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .mode-btn.on {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .sub-box {
+      background: rgba(21, 28, 43, 0.55);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .sub-box.dimmed {
+      opacity: 0.5;
+    }
+
     .field { margin-bottom: 12px; }
+    .field:last-child { margin-bottom: 0; }
     label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 5px; }
 
     input, select, textarea {
@@ -433,7 +470,7 @@
       <h1>Precision Film &amp; Protection for Vehicles &amp; Windows</h1>
       <p class="lead">
         Sole proprietorship operated by Austin Strauss in West Hill, Regina, SK. Specializing in rear-window automotive tint,
-        windshield sun strips (brows), Saskatchewan highway windshield PPF, and a wide selection of residential and commercial
+        windshield sun strips (brows), Saskatchewan highway windshield PPF, and a separate line of residential and commercial
         window films in custom designs, shades, and finishes. Exact studio bay location is shared once an appointment is confirmed.
       </p>
       <div class="actions">
@@ -448,8 +485,7 @@
       <section class="panel" id="services">
         <h2>Services &amp; Scaled Starting Prices</h2>
         <p class="lead">
-          Pricing scales by body style, glass curvature, film grade, and custom design complexity. Multi-service bundles
-          receive a 15% package discount.
+          Automotive and flat-glass projects are quoted separately. Multi-item automotive bundles receive a 15% discount.
         </p>
         <div class="svc-stack">
           <div class="svc-card">
@@ -475,7 +511,7 @@
           </div>
           <div class="svc-card">
             <div>
-              <div class="svc-title">Residential &amp; Commercial Flat Glass</div>
+              <div class="svc-title">Residential &amp; Commercial Flat Glass (Separate)</div>
               <div class="svc-desc">Custom designs, solar tints, privacy shades, reflective, frosted, dusted &amp; decorative patterns</div>
             </div>
             <div class="svc-price">Starting at $15 / sq ft</div>
@@ -525,11 +561,16 @@
     <section class="panel" id="booking">
       <h2>Service Estimator &amp; Booking Request</h2>
       <p class="lead">
-        Select your services, choose your vehicle type (or <strong>None</strong> for flat-glass projects), and pick an open date.
+        Choose whether your request is for <strong>Automotive</strong> or <strong>Flat Glass</strong>, fill in the details, and pick an open date.
         Requests send directly to <strong>whfilmprotection@gmail.com</strong>.
       </p>
 
       <form id="bookingForm">
+        <div class="mode-switch" role="group" aria-label="Project category">
+          <button type="button" class="mode-btn on" id="modeAutoBtn" data-mode="auto">Automotive</button>
+          <button type="button" class="mode-btn" id="modeFlatBtn" data-mode="flat">Flat Glass (Home / Commercial)</button>
+        </div>
+
         <div class="two-col">
           <div class="field">
             <label for="clientName">Your Name</label>
@@ -541,71 +582,69 @@
           </div>
         </div>
 
-        <div class="two-col">
+        <div class="field">
+          <label for="preferredDate">Preferred Date (YYYY-MM-DD)</label>
+          <input type="date" id="preferredDate" name="preferredDate" required />
+        </div>
+
+        <div class="sub-box" id="autoSection">
           <div class="field">
-            <label for="preferredDate">Preferred Date (YYYY-MM-DD)</label>
-            <input type="date" id="preferredDate" name="preferredDate" required />
-          </div>
-          <div class="field">
-            <label for="vehicleTier">Vehicle Type / Film Tier (Automotive Only)</label>
+            <label for="vehicleTier">Vehicle Type / Film Tier</label>
             <select id="vehicleTier" name="vehicleTier">
-              <option value="none">None (Flat-Glass / Architectural Project Only)</option>
               <option value="truck">Pickup Truck (Flat Rear Glass &bull; Tint from $220)</option>
               <option value="suv">SUV / Crossover / Hatchback (Tint from $250)</option>
               <option value="sedan">Sedan / Coupe (Sloped Rear Glass &bull; Tint from $280)</option>
               <option value="ceramic">Ceramic / Specialty Film Upgrade (+20%)</option>
             </select>
           </div>
+
+          <div class="field">
+            <label>Select Automotive Services</label>
+            <div class="check-list">
+              <div class="check-item">
+                <label><input type="checkbox" class="auto-check" data-service="tint" data-name="Rear-Window Automotive Tint" /> Rear-Window Automotive Tint</label>
+                <span class="svc-price" id="priceTintLabel">From $220</span>
+              </div>
+              <div class="check-item">
+                <label><input type="checkbox" class="auto-check" data-service="brow" data-name="Windshield Sun Strip / Brow" /> Windshield Sun Strip / Brow</label>
+                <span class="svc-price" id="priceBrowLabel">From $85</span>
+              </div>
+              <div class="check-item">
+                <label><input type="checkbox" class="auto-check" data-service="ppf" data-name="Exterior Windshield PPF" /> Exterior Windshield PPF</label>
+                <span class="svc-price" id="pricePpfLabel">From $320</span>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div class="two-col">
-          <div class="field">
-            <label for="flatFilmStyle">Flat-Glass Film Style (if applicable)</label>
-            <select id="flatFilmStyle" name="flatFilmStyle">
-              <option value="15" data-label="Decorative Frost / Privacy ($15+/sq ft)">Decorative Frost / Privacy — Starting at $15 / sq ft</option>
-              <option value="17" data-label="Solar Control Tint / Custom Shade ($17+/sq ft)">Solar Control Tint / Custom Shade — Starting at $17 / sq ft</option>
-              <option value="18" data-label="Silver / Dual-Reflective Film ($18+/sq ft)">Silver / Dual-Reflective Film — Starting at $18 / sq ft</option>
-              <option value="22" data-label="Custom Pattern / Specialty Design ($22+/sq ft)">Custom Pattern / Specialty Design — Starting at $22 / sq ft</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="flatSqFt">Flat-Glass Area (sq ft, if applicable)</label>
-            <input type="number" id="flatSqFt" name="flatSqFt" min="0" step="1" value="0" />
-          </div>
-        </div>
-
-        <div class="field">
-          <label>Select Services</label>
-          <div class="check-list">
-            <div class="check-item">
-              <label><input type="checkbox" class="svc-check" data-service="tint" data-name="Rear-Window Automotive Tint" /> Rear-Window Automotive Tint</label>
-              <span class="svc-price" id="priceTintLabel">From $220</span>
+        <div class="sub-box dimmed" id="flatSection">
+          <div class="two-col">
+            <div class="field">
+              <label for="flatFilmStyle">Flat-Glass Film / Design Style</label>
+              <select id="flatFilmStyle" name="flatFilmStyle">
+                <option value="15" data-label="Decorative Frost / Privacy ($15+/sq ft)">Decorative Frost / Privacy — Starting at $15 / sq ft</option>
+                <option value="17" data-label="Solar Control Tint / Custom Shade ($17+/sq ft)">Solar Control Tint / Custom Shade — Starting at $17 / sq ft</option>
+                <option value="18" data-label="Silver / Dual-Reflective Film ($18+/sq ft)">Silver / Dual-Reflective Film — Starting at $18 / sq ft</option>
+                <option value="22" data-label="Custom Pattern / Specialty Design ($22+/sq ft)">Custom Pattern / Specialty Design — Starting at $22 / sq ft</option>
+              </select>
             </div>
-            <div class="check-item">
-              <label><input type="checkbox" class="svc-check" data-service="brow" data-name="Windshield Sun Strip / Brow" /> Windshield Sun Strip / Brow</label>
-              <span class="svc-price" id="priceBrowLabel">From $85</span>
-            </div>
-            <div class="check-item">
-              <label><input type="checkbox" class="svc-check" data-service="ppf" data-name="Exterior Windshield PPF" /> Exterior Windshield PPF</label>
-              <span class="svc-price" id="pricePpfLabel">From $320</span>
-            </div>
-            <div class="check-item">
-              <label><input type="checkbox" id="flatSvcCheck" class="svc-check" data-flat="true" data-name="Residential / Commercial Flat Glass" /> Residential / Commercial Flat Glass</label>
-              <span class="svc-price" id="priceFlatLabel">From $15 / sq ft</span>
+            <div class="field">
+              <label for="flatSqFt">Total Area (sq ft)</label>
+              <input type="number" id="flatSqFt" name="flatSqFt" min="0" step="1" value="0" />
             </div>
           </div>
         </div>
 
         <div class="field">
-          <label for="vehicleOrProject">Vehicle Year/Make/Model, Desired Shade, or Window Details</label>
-          <textarea id="vehicleOrProject" name="vehicleOrProject" rows="3" placeholder="Example: 2024 F-150 rear tint (20%) + windshield brow, or custom frosted entry glass dimensions..."></textarea>
+          <label for="vehicleOrProject">Project Details (Vehicle Year/Make/Model or Window Sizes &amp; Design)</label>
+          <textarea id="vehicleOrProject" name="vehicleOrProject" rows="3" placeholder="Example: 2024 F-150 rear tint (20%) + windshield brow, or 24 sq ft of custom frosted glass for entryway windows..."></textarea>
         </div>
 
         <div class="totals" aria-live="polite">
           <div class="t-row"><span>Estimated Subtotal</span><span id="subtotalVal">$0</span></div>
-          <div class="t-row"><span>Bundle Discount (15% on 2+ items)</span><span id="discountVal">-$0</span></div>
+          <div class="t-row" id="discountRow"><span>Multi-Service Bundle Discount (15% on 2+ auto items)</span><span id="discountVal">-$0</span></div>
           <div class="t-grand"><span>Starting Estimate</span><span id="totalVal">$0</span></div>
-          <div class="scale-note">Estimate scales cleanly to the nearest $5. Exact quote confirmed after reviewing vehicle or glass specs.</div>
+          <div class="scale-note">Estimate scales cleanly to the nearest $5. Exact quote confirmed after reviewing specs.</div>
         </div>
 
         <div class="notice ok" id="dateValidationBox">
@@ -634,6 +673,7 @@
       let viewYear = 2026;
       let viewMonth = 11;
       let selectedDateStr = "";
+      let activeMode = "auto";
 
       const monthNames = [
         "January", "February", "March", "April", "May", "June",
@@ -643,7 +683,6 @@
 
       // Clean $5-increment pricing by vehicle type / film tier (Ceramic / Specialty is +20%)
       const TIER_PRICING = {
-        none:    { tint: 220, brow: 85,  ppf: 320 },
         truck:   { tint: 220, brow: 85,  ppf: 350 },
         suv:     { tint: 250, brow: 85,  ppf: 350 },
         sedan:   { tint: 280, brow: 85,  ppf: 320 },
@@ -668,249 +707,4 @@
 
       function updateDateValidation() {
         const val = dateInput.value;
-        if (!val) {
-          dateValidationBox.className = "notice";
-          dateValidationBox.textContent = "Select a date to confirm booking availability.";
-          return;
-        }
-        const parts = val.split("-").map(Number);
-        if (parts.length !== 3 || parts.some(Number.isNaN)) return;
-        const [y, mo, day] = parts;
-        const unavailable = isDateUnavailable(y, mo - 1, day);
-
-        if (unavailable) {
-          dateValidationBox.className = "notice no";
-          dateValidationBox.textContent = `${val} is unavailable for booking. Please choose one of the green available dates.`;
-        } else {
-          dateValidationBox.className = "notice ok";
-          dateValidationBox.textContent = `${val} is available for appointment requests.`;
-        }
-      }
-
-      function renderCalendar() {
-        monthLabel.textContent = `${monthNames[viewMonth]} ${viewYear}`;
-        calendarGrid.innerHTML = "";
-
-        dows.forEach((d) => {
-          const el = document.createElement("div");
-          el.className = "dow";
-          el.textContent = d;
-          calendarGrid.appendChild(el);
-        });
-
-        const firstDayOfWeek = new Date(viewYear, viewMonth, 1).getDay();
-        const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
-
-        for (let i = 0; i < firstDayOfWeek; i++) {
-          const empty = document.createElement("div");
-          empty.className = "day blank";
-          empty.setAttribute("aria-hidden", "true");
-          calendarGrid.appendChild(empty);
-        }
-
-        for (let day = 1; day <= daysInMonth; day++) {
-          const dateStr = formatDateStr(viewYear, viewMonth, day);
-          const unavailable = isDateUnavailable(viewYear, viewMonth, day);
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = `day ${unavailable ? "no" : "ok"}${selectedDateStr === dateStr ? " sel" : ""}`;
-          btn.setAttribute("aria-label", `${dateStr}, ${unavailable ? "Unavailable" : "Available"}`);
-
-          const numSpan = document.createElement("span");
-          numSpan.textContent = day;
-          btn.appendChild(numSpan);
-
-          const tagSpan = document.createElement("span");
-          tagSpan.className = "day-sub";
-          tagSpan.textContent = unavailable ? "Booked" : "Open";
-          btn.appendChild(tagSpan);
-
-          btn.addEventListener("click", () => {
-            selectedDateStr = dateStr;
-            if (!unavailable) {
-              dateInput.value = dateStr;
-              calendarStatus.className = "notice ok";
-              calendarStatus.textContent = `Selected ${dateStr} — available to request.`;
-            } else {
-              calendarStatus.className = "notice no";
-              calendarStatus.textContent = `${dateStr} is unavailable for booking. Please pick a green Open date.`;
-            }
-            updateDateValidation();
-            renderCalendar();
-          });
-
-          calendarGrid.appendChild(btn);
-        }
-
-        document.querySelectorAll("[data-jump]").forEach((chip) => {
-          const [jy, jm] = chip.getAttribute("data-jump").split("-").map(Number);
-          chip.classList.toggle("on", jy === viewYear && jm - 1 === viewMonth);
-        });
-      }
-
-      document.getElementById("prevMonthBtn").addEventListener("click", () => {
-        viewMonth -= 1;
-        if (viewMonth < 0) { viewMonth = 11; viewYear -= 1; }
-        renderCalendar();
-      });
-
-      document.getElementById("nextMonthBtn").addEventListener("click", () => {
-        viewMonth += 1;
-        if (viewMonth > 11) { viewMonth = 0; viewYear += 1; }
-        renderCalendar();
-      });
-
-      document.querySelectorAll("[data-jump]").forEach((chip) => {
-        chip.addEventListener("click", () => {
-          const [jy, jm] = chip.getAttribute("data-jump").split("-").map(Number);
-          viewYear = jy;
-          viewMonth = jm - 1;
-          renderCalendar();
-        });
-      });
-
-      dateInput.addEventListener("change", () => {
-        selectedDateStr = dateInput.value;
-        const parts = dateInput.value.split("-").map(Number);
-        if (parts.length === 3 && !parts.some(Number.isNaN)) {
-          viewYear = parts[0];
-          viewMonth = parts[1] - 1;
-        }
-        updateDateValidation();
-        renderCalendar();
-      });
-
-      const svcChecks = Array.from(document.querySelectorAll(".svc-check"));
-      const flatSvcCheck = document.getElementById("flatSvcCheck");
-      const vehicleTierSelect = document.getElementById("vehicleTier");
-      const flatFilmStyleSelect = document.getElementById("flatFilmStyle");
-      const flatSqFtInput = document.getElementById("flatSqFt");
-      const subtotalVal = document.getElementById("subtotalVal");
-      const discountVal = document.getElementById("discountVal");
-      const totalVal = document.getElementById("totalVal");
-
-      const priceTintLabel = document.getElementById("priceTintLabel");
-      const priceBrowLabel = document.getElementById("priceBrowLabel");
-      const pricePpfLabel = document.getElementById("pricePpfLabel");
-      const priceFlatLabel = document.getElementById("priceFlatLabel");
-
-      function calculateEstimate() {
-        const tierKey = vehicleTierSelect.value || "none";
-        const rates = TIER_PRICING[tierKey] || TIER_PRICING.none;
-        const flatRate = Number(flatFilmStyleSelect.value) || 15;
-        const sqft = Math.max(0, Number(flatSqFtInput.value) || 0);
-
-        priceTintLabel.textContent = `From $${rates.tint}`;
-        priceBrowLabel.textContent = `From $${rates.brow}`;
-        pricePpfLabel.textContent = `From $${rates.ppf}`;
-        priceFlatLabel.textContent = `From $${flatRate} / sq ft`;
-
-        let selectedCount = 0;
-        let subtotal = 0;
-        const selectedNames = [];
-
-        svcChecks.forEach((cb) => {
-          if (!cb.checked) return;
-          selectedCount += 1;
-          const name = cb.dataset.name;
-          if (cb.dataset.flat === "true") {
-            const lineCost = roundNice(flatRate * sqft);
-            const styleOption = flatFilmStyleSelect.options[flatFilmStyleSelect.selectedIndex];
-            const styleLabel = styleOption ? styleOption.dataset.label : `$${flatRate}/sq ft`;
-            subtotal += lineCost;
-            selectedNames.push(`${name} — ${styleLabel} (${sqft} sq ft = $${lineCost})`);
-          } else {
-            const svcType = cb.dataset.service;
-            const itemPrice = rates[svcType] || 0;
-            subtotal += itemPrice;
-            selectedNames.push(`${name} (Est. $${itemPrice})`);
-          }
-        });
-
-        const discount = selectedCount >= 2 ? roundNice(subtotal * 0.15) : 0;
-        const total = subtotal - discount;
-
-        subtotalVal.textContent = `$${subtotal}`;
-        discountVal.textContent = `-$${discount}`;
-        totalVal.textContent = `$${total}`;
-        return { selectedCount, subtotal, discount, total, selectedNames };
-      }
-
-      svcChecks.forEach((cb) => {
-        cb.addEventListener("change", () => {
-          const anyAutoChecked = svcChecks.some((item) => item.checked && item.dataset.flat !== "true");
-          if (anyAutoChecked && vehicleTierSelect.value === "none") {
-            vehicleTierSelect.value = "truck";
-          } else if (!anyAutoChecked) {
-            vehicleTierSelect.value = "none";
-          }
-          calculateEstimate();
-        });
-      });
-
-      vehicleTierSelect.addEventListener("change", calculateEstimate);
-      flatFilmStyleSelect.addEventListener("change", () => {
-        const sqft = Math.max(0, Number(flatSqFtInput.value) || 0);
-        if (sqft > 0 && flatSvcCheck) flatSvcCheck.checked = true;
-        calculateEstimate();
-      });
-      flatSqFtInput.addEventListener("input", () => {
-        const sqft = Math.max(0, Number(flatSqFtInput.value) || 0);
-        if (sqft > 0 && flatSvcCheck) {
-          flatSvcCheck.checked = true;
-        }
-        calculateEstimate();
-      });
-
-      document.getElementById("bookingForm").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const name = document.getElementById("clientName").value.trim();
-        const contact = document.getElementById("clientEmail").value.trim();
-        const dateVal = dateInput.value;
-        const details = document.getElementById("vehicleOrProject").value.trim();
-        const tierKey = vehicleTierSelect.value;
-        const tierText = vehicleTierSelect.options[vehicleTierSelect.selectedIndex].text;
-        const est = calculateEstimate();
-
-        const subject = encodeURIComponent(`Booking Request: ${name || "Client"} (${dateVal || "Flexible Date"})`);
-        const bodyLines = [
-          "West Hill Film & Protection - Booking Request",
-          "--------------------------------------------",
-          `Name: ${name}`,
-          `Contact: ${contact}`,
-          `Preferred Date: ${dateVal || "Not specified"}`
-        ];
-
-        if (tierKey !== "none") {
-          bodyLines.push(`Vehicle / Film Tier: ${tierText}`);
-        }
-
-        bodyLines.push(
-          `Services: ${est.selectedNames.length ? est.selectedNames.join(", ") : "None selected"}`,
-          `Starting Estimate: $${est.total} (Subtotal $${est.subtotal}, 15% Bundle Discount -$${est.discount})`,
-          `Vehicle / Window Details: ${details || "None provided"}`,
-          "",
-          "Note: Studio bay location in West Hill, Regina is shared upon confirmation."
-        );
-
-        window.location.href = `mailto:whfilmprotection@gmail.com?subject=${subject}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
-      });
-
-      document.getElementById("copyEmailBtn").addEventListener("click", () => {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText("whfilmprotection@gmail.com").then(() => {
-            alert("Copied whfilmprotection@gmail.com to clipboard.");
-          }).catch(() => {
-            prompt("Copy business email:", "whfilmprotection@gmail.com");
-          });
-        } else {
-          prompt("Copy business email:", "whfilmprotection@gmail.com");
-        }
-      });
-
-      calculateEstimate();
-      renderCalendar();
-    })();
-  </script>
-</body>
-</html>
+        if (!
