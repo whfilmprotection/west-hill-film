@@ -525,8 +525,8 @@
     <section class="panel" id="booking">
       <h2>Service Estimator &amp; Booking Request</h2>
       <p class="lead">
-        Choose your vehicle style or project tier, select services, and pick an open date. Requests send directly to
-        <strong>whfilmprotection@gmail.com</strong>.
+        Select your services, choose your vehicle type (or <strong>None</strong> for flat-glass projects), and pick an open date.
+        Requests send directly to <strong>whfilmprotection@gmail.com</strong>.
       </p>
 
       <form id="bookingForm">
@@ -547,12 +547,13 @@
             <input type="date" id="preferredDate" name="preferredDate" required />
           </div>
           <div class="field">
-            <label for="vehicleTier">Vehicle Type / Film Tier</label>
+            <label for="vehicleTier">Vehicle Type / Film Tier (Automotive Only)</label>
             <select id="vehicleTier" name="vehicleTier">
+              <option value="none">None (Flat-Glass / Architectural Project Only)</option>
               <option value="truck">Pickup Truck (Flat Rear Glass &bull; Tint from $220)</option>
               <option value="suv">SUV / Crossover / Hatchback (Tint from $250)</option>
               <option value="sedan">Sedan / Coupe (Sloped Rear Glass &bull; Tint from $280)</option>
-              <option value="premium">Premium Ceramic / Specialty Film Upgrade (+15%)</option>
+              <option value="premium">Premium Ceramic / Specialty Film Upgrade</option>
             </select>
           </div>
         </div>
@@ -577,7 +578,7 @@
           <label>Select Services</label>
           <div class="check-list">
             <div class="check-item">
-              <label><input type="checkbox" class="svc-check" data-service="tint" data-name="Rear-Window Automotive Tint" checked /> Rear-Window Automotive Tint</label>
+              <label><input type="checkbox" class="svc-check" data-service="tint" data-name="Rear-Window Automotive Tint" /> Rear-Window Automotive Tint</label>
               <span class="svc-price" id="priceTintLabel">From $220</span>
             </div>
             <div class="check-item">
@@ -586,7 +587,7 @@
             </div>
             <div class="check-item">
               <label><input type="checkbox" class="svc-check" data-service="ppf" data-name="Exterior Windshield PPF" /> Exterior Windshield PPF</label>
-              <span class="svc-price" id="pricePpfLabel">From $350</span>
+              <span class="svc-price" id="pricePpfLabel">From $320</span>
             </div>
             <div class="check-item">
               <label><input type="checkbox" class="svc-check" data-flat="true" data-name="Residential / Commercial Flat Glass" /> Residential / Commercial Flat Glass</label>
@@ -601,9 +602,9 @@
         </div>
 
         <div class="totals" aria-live="polite">
-          <div class="t-row"><span>Estimated Subtotal</span><span id="subtotalVal">$220</span></div>
+          <div class="t-row"><span>Estimated Subtotal</span><span id="subtotalVal">$0</span></div>
           <div class="t-row"><span>Bundle Discount (10% on 2+ items)</span><span id="discountVal">-$0</span></div>
-          <div class="t-grand"><span>Starting Estimate</span><span id="totalVal">$220</span></div>
+          <div class="t-grand"><span>Starting Estimate</span><span id="totalVal">$0</span></div>
           <div class="scale-note">Estimate scales cleanly to the nearest $5. Exact quote confirmed after reviewing vehicle or glass specs.</div>
         </div>
 
@@ -642,6 +643,7 @@
 
       // Clean $5-increment pricing by vehicle type / film tier
       const TIER_PRICING = {
+        none:    { tint: 220, brow: 85,  ppf: 320 },
         truck:   { tint: 220, brow: 85,  ppf: 350 },
         suv:     { tint: 250, brow: 85,  ppf: 350 },
         sedan:   { tint: 280, brow: 85,  ppf: 320 },
@@ -792,8 +794,8 @@
       const priceFlatLabel = document.getElementById("priceFlatLabel");
 
       function calculateEstimate() {
-        const tierKey = vehicleTierSelect.value || "truck";
-        const rates = TIER_PRICING[tierKey] || TIER_PRICING.truck;
+        const tierKey = vehicleTierSelect.value || "none";
+        const rates = TIER_PRICING[tierKey] || TIER_PRICING.none;
         const flatRate = Number(flatFilmStyleSelect.value) || 15;
         const sqft = Math.max(0, Number(flatSqFtInput.value) || 0);
 
@@ -833,7 +835,18 @@
         return { selectedCount, subtotal, discount, total, selectedNames };
       }
 
-      svcChecks.forEach((cb) => cb.addEventListener("change", calculateEstimate));
+      svcChecks.forEach((cb) => {
+        cb.addEventListener("change", () => {
+          const anyAutoChecked = svcChecks.some((item) => item.checked && item.dataset.flat !== "true");
+          if (anyAutoChecked && vehicleTierSelect.value === "none") {
+            vehicleTierSelect.value = "truck";
+          } else if (!anyAutoChecked) {
+            vehicleTierSelect.value = "none";
+          }
+          calculateEstimate();
+        });
+      });
+
       vehicleTierSelect.addEventListener("change", calculateEstimate);
       flatFilmStyleSelect.addEventListener("change", calculateEstimate);
       flatSqFtInput.addEventListener("input", calculateEstimate);
@@ -844,6 +857,7 @@
         const contact = document.getElementById("clientEmail").value.trim();
         const dateVal = dateInput.value;
         const details = document.getElementById("vehicleOrProject").value.trim();
+        const tierKey = vehicleTierSelect.value;
         const tierText = vehicleTierSelect.options[vehicleTierSelect.selectedIndex].text;
         const est = calculateEstimate();
 
@@ -853,14 +867,21 @@
           "--------------------------------------------",
           `Name: ${name}`,
           `Contact: ${contact}`,
-          `Preferred Date: ${dateVal || "Not specified"}`,
-          `Vehicle / Film Tier: ${tierText}`,
+          `Preferred Date: ${dateVal || "Not specified"}`
+        ];
+
+        if (tierKey !== "none") {
+          bodyLines.push(`Vehicle / Film Tier: ${tierText}`);
+        }
+
+        bodyLines.push(
           `Services: ${est.selectedNames.length ? est.selectedNames.join(", ") : "None selected"}`,
           `Starting Estimate: $${est.total} (Subtotal $${est.subtotal}, 10% Bundle Discount -$${est.discount})`,
           `Vehicle / Window Details: ${details || "None provided"}`,
           "",
           "Note: Studio bay location in West Hill, Regina is shared upon confirmation."
-        ];
+        );
+
         window.location.href = `mailto:whfilmprotection@gmail.com?subject=${subject}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
       });
 
