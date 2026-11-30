@@ -25,6 +25,8 @@
 
     * { box-sizing: border-box; }
 
+    html { scroll-behavior: smooth; }
+
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -47,14 +49,19 @@
     }
 
     .topbar {
-      background: rgba(15, 20, 31, 0.92);
+      position: relative;
+      background: rgba(15, 20, 31, 0.95);
       border: 1px solid var(--line);
       border-radius: var(--radius);
       padding: 14px 16px;
       margin-bottom: 16px;
+    }
+
+    .topbar-row {
       display: flex;
-      flex-direction: column;
-      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
 
     .brand {
@@ -80,13 +87,70 @@
     .brand-name { font-weight: 700; font-size: 1rem; }
     .brand-meta { font-size: 0.82rem; color: var(--sub); }
 
-    .nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px 16px;
-      font-size: 0.88rem;
-      padding-top: 8px;
+    .menu-btn {
+      width: 44px;
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--card-elev);
+      color: var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .menu-btn:hover,
+    .menu-btn[aria-expanded="true"] {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .dash {
+      width: 18px;
+      height: 2px;
+      border-radius: 2px;
+      background: currentColor;
+      display: block;
+    }
+
+    .drawer {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
       border-top: 1px solid var(--line);
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 8px;
+    }
+
+    .drawer.open { display: grid; }
+
+    .drawer-link {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--card-elev);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .drawer-link:hover {
+      text-decoration: none;
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .drawer-sub {
+      font-size: 0.74rem;
+      font-weight: 400;
+      color: var(--sub);
     }
 
     .panel {
@@ -121,6 +185,12 @@
       margin: 0 0 6px;
       font-size: 1.18rem;
       line-height: 1.25;
+    }
+
+    h3 {
+      margin: 0 0 4px;
+      font-size: 0.96rem;
+      line-height: 1.3;
     }
 
     .lead {
@@ -164,6 +234,39 @@
 
     .btn-ghost:hover { text-decoration: none; border-color: var(--accent); }
 
+    .page-jump-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .page-tile {
+      background: var(--card-elev);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: var(--ink);
+      display: block;
+    }
+
+    .page-tile:hover {
+      text-decoration: none;
+      border-color: var(--accent);
+    }
+
+    .page-tile-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 3px;
+    }
+
+    .page-tile-arrow { color: var(--accent); font-size: 0.9rem; }
+    .page-tile-desc { font-size: 0.8rem; color: var(--sub); }
+
     .svc-stack {
       display: grid;
       gap: 10px;
@@ -182,20 +285,34 @@
     }
 
     .svc-title { font-weight: 700; font-size: 0.94rem; }
-    .svc-desc { font-size: 0.82rem; color: var(--sub); margin-top: 2px; }
+    .svc-desc { font-size: 0.82rem; color: var(--sub); margin-top: 3px; }
     .svc-price { font-weight: 700; color: var(--accent); font-size: 0.88rem; white-space: nowrap; text-align: right; }
+
+    .opt-box {
+      background: var(--card-elev);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 12px;
+    }
+
+    .opt-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
 
     .film-tags {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-top: 12px;
     }
 
     .film-tag {
       font-size: 0.75rem;
       color: var(--sub);
-      background: var(--card-elev);
+      background: var(--card);
       border: 1px solid var(--line);
       border-radius: 999px;
       padding: 4px 10px;
@@ -401,8 +518,7 @@
 
     @media (min-width: 760px) {
       .wrap { padding: 24px 20px 64px; }
-      .topbar { flex-direction: row; align-items: center; justify-content: space-between; }
-      .nav { border-top: 0; padding-top: 0; }
+      .page-jump-grid { grid-template-columns: repeat(3, 1fr); }
       .actions { flex-direction: row; }
       .btn { width: auto; }
       .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
@@ -411,20 +527,48 @@
   </style>
 </head>
 <body>
-  <div class="wrap">
+  <div class="wrap" id="home">
     <header class="topbar">
-      <div class="brand">
-        <div class="mark" aria-hidden="true">WH</div>
-        <div>
-          <div class="brand-name">West Hill Film &amp; Protection</div>
-          <div class="brand-meta">West Hill, Regina, SK &bull; Appointment Only</div>
-        </div>
+      <div class="topbar-row">
+        <a class="brand" href="#home" aria-label="West Hill Film &amp; Protection Home">
+          <div class="mark" aria-hidden="true">WH</div>
+          <div>
+            <div class="brand-name">West Hill Film &amp; Protection</div>
+            <div class="brand-meta">West Hill, Regina, SK &bull; Appointment Only</div>
+          </div>
+        </a>
+
+        <button
+          type="button"
+          class="menu-btn"
+          id="menuToggleBtn"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="navDrawer"
+        >
+          <span class="dash" aria-hidden="true"></span>
+          <span class="dash" aria-hidden="true"></span>
+          <span class="dash" aria-hidden="true"></span>
+        </button>
       </div>
-      <nav class="nav" aria-label="Main navigation">
-        <a href="#services">Services</a>
-        <a href="#availability">Availability</a>
-        <a href="#booking">Request Booking</a>
-        <a href="mailto:whfilmprotection@gmail.com">whfilmprotection@gmail.com</a>
+
+      <nav class="drawer" id="navDrawer" aria-label="Site sections">
+        <a class="drawer-link" href="#home">
+          <span>Home</span>
+          <span class="drawer-sub">Overview</span>
+        </a>
+        <a class="drawer-link" href="#services">
+          <span>Services &amp; Films</span>
+          <span class="drawer-sub">Rates &amp; options</span>
+        </a>
+        <a class="drawer-link" href="#availability">
+          <span>Availability</span>
+          <span class="drawer-sub">Open dates</span>
+        </a>
+        <a class="drawer-link" href="#booking">
+          <span>Estimator &amp; Booking</span>
+          <span class="drawer-sub">Quote &amp; email</span>
+        </a>
       </nav>
     </header>
 
@@ -432,69 +576,97 @@
       <span class="pill">West Hill, Regina &bull; By Appointment Only</span>
       <h1>Precision Film &amp; Protection for Vehicles &amp; Windows</h1>
       <p class="lead">
-        Sole proprietorship operated by Austin Strauss in West Hill, Regina, SK. Specializing in rear-window automotive tint,
-        windshield sun strips (brows), Saskatchewan highway windshield PPF, and a wide selection of residential and commercial
-        window films in custom designs, shades, and finishes. Exact studio bay location is shared once an appointment is confirmed.
+        Sole proprietorship operated by Austin Strauss in West Hill, Regina, SK. Clean, appointment-based installations for
+        rear-window automotive tint, windshield sun strips (brows), Saskatchewan highway windshield PPF, and residential or
+        commercial flat glass in custom shades, privacy finishes, and decorative patterns. Exact studio bay location is shared
+        once an appointment is confirmed.
       </p>
       <div class="actions">
-        <a class="btn btn-main" href="#booking">Check Dates &amp; Request Quote</a>
-        <a class="btn btn-ghost" href="mailto:whfilmprotection@gmail.com?subject=West%20Hill%20Film%20%26%20Protection%20Inquiry">
-          Email whfilmprotection@gmail.com
+        <a class="btn btn-main" href="#booking">Build an Estimate &amp; Request Date</a>
+        <a class="btn btn-ghost" href="#services">Explore Services &amp; Film Options</a>
+      </div>
+
+      <div class="page-jump-grid" aria-label="Quick section cards">
+        <a class="page-tile" href="#services">
+          <div class="page-tile-top">
+            <span>1. Services &amp; Films</span>
+            <span class="page-tile-arrow">&darr;</span>
+          </div>
+          <div class="page-tile-desc">Rear tint tiers, windshield PPF, flat-glass rates, shades, frost &amp; custom designs.</div>
+        </a>
+        <a class="page-tile" href="#availability">
+          <div class="page-tile-top">
+            <span>2. Open Calendar</span>
+            <span class="page-tile-arrow">&darr;</span>
+          </div>
+          <div class="page-tile-desc">Check available booking days across upcoming months and pick your date.</div>
+        </a>
+        <a class="page-tile" href="#booking">
+          <div class="page-tile-top">
+            <span>3. Live Estimator</span>
+            <span class="page-tile-arrow">&darr;</span>
+          </div>
+          <div class="page-tile-desc">Calculate rounded estimates with 15% bundle savings and send via email.</div>
         </a>
       </div>
     </section>
 
     <div class="two-col">
       <section class="panel" id="services">
-        <h2>Services &amp; Scaled Starting Prices</h2>
+        <h2>Services, Film Options &amp; Starting Prices</h2>
         <p class="lead">
-          Pricing scales by body style, glass curvature, film grade, and custom design complexity. Multi-service bundles
-          receive a 15% package discount.
+          Rear tint scales by vehicle difficulty (Truck &rarr; SUV &rarr; Sedan), ceramic/specialty upgrades add 20%,
+          residential/commercial flat glass scales by area and property type ($125 flat-glass minimum), and multi-service
+          bundles take 15% off.
         </p>
         <div class="svc-stack">
           <div class="svc-card">
             <div>
               <div class="svc-title">Rear-Window Automotive Tint</div>
-              <div class="svc-desc">Trucks from $220, SUVs from $250, Sedans/Coupes from $280 for sloped rear glass (no front side or full windshield tint)</div>
+              <div class="svc-desc">Trucks from $220, SUVs from $250, Sedans/Coupes from $280 for curved rear glass &amp; tight decklids. Clean heat-shrinking and UV/glare reduction for rear side and back glass (no front side or full windshield tint).</div>
             </div>
             <div class="svc-price">Starting at $220</div>
           </div>
           <div class="svc-card">
             <div>
               <div class="svc-title">Windshield Sun Strip / Brow</div>
-              <div class="svc-desc">Glare-reducing top windshield brow in your choice of tint shade</div>
+              <div class="svc-desc">Top-of-windshield visor band to cut low-angle prairie sun glare while keeping your main line of sight clear. Available in matching VLT shades.</div>
             </div>
             <div class="svc-price">Starting at $85</div>
           </div>
           <div class="svc-card">
             <div>
               <div class="svc-title">Exterior Windshield PPF</div>
-              <div class="svc-desc">Impact &amp; stone-chip protection scaled to windshield size &amp; curvature</div>
+              <div class="svc-desc">Sacrificial outer impact layer built to take gravel, sand, and highway stone chips so factory glass stays intact. Scaled to windshield size and curvature.</div>
             </div>
             <div class="svc-price">Starting at $320</div>
           </div>
           <div class="svc-card">
             <div>
               <div class="svc-title">Residential &amp; Commercial Flat Glass</div>
-              <div class="svc-desc">Residential from $12 / sq ft, Commercial +15% &bull; custom designs, solar tints, privacy, frost &amp; patterns ($125 minimum)</div>
+              <div class="svc-desc">Residential from $12 / sq ft, Commercial +15% ($125 minimum when square footage is entered). Ideal for entry sidelights, bathrooms, offices, storefronts, privacy, glare control, and custom cuts.</div>
             </div>
             <div class="svc-price">Starting at $12 / sq ft</div>
           </div>
         </div>
 
-        <div class="film-tags" aria-label="Available film styles">
-          <span class="film-tag">Multiple Tint Shades (5%–70%)</span>
-          <span class="film-tag">Custom Cut Designs</span>
-          <span class="film-tag">Solar Heat Control</span>
-          <span class="film-tag">Silver &amp; Dual-Reflective</span>
-          <span class="film-tag">Frosted &amp; Dusted Privacy</span>
-          <span class="film-tag">Decorative Patterns &amp; Bands</span>
+        <div class="opt-box">
+          <div class="opt-title">Film Finishes, Shades &amp; Custom Options</div>
+          <div class="film-tags" aria-label="Available film styles">
+            <span class="film-tag">Shades: 5%, 15%, 20%, 35%, 50%, 70%</span>
+            <span class="film-tag">Ceramic &amp; Specialty (+20%)</span>
+            <span class="film-tag">Frosted &amp; Etched Privacy</span>
+            <span class="film-tag">Dusted &amp; Matte Bands</span>
+            <span class="film-tag">Solar Heat &amp; Glare Control</span>
+            <span class="film-tag">Silver &amp; Dual-Reflective</span>
+            <span class="film-tag">Custom Cut Designs &amp; Patterns</span>
+          </div>
         </div>
       </section>
 
       <section class="panel" id="availability">
         <h2>Booking Availability</h2>
-        <p class="lead">Select an open date below to request your appointment.</p>
+        <p class="lead">Select an open green date below to fill your preferred appointment date.</p>
 
         <div class="cal-top">
           <button type="button" class="arrow-btn" id="prevMonthBtn" aria-label="Previous month">&larr;</button>
@@ -526,7 +698,7 @@
       <h2>Service Estimator &amp; Booking Request</h2>
       <p class="lead">
         Select your services, choose your vehicle type (or <strong>None</strong> for flat-glass projects), and pick an open date.
-        Requests send directly to <strong>whfilmprotection@gmail.com</strong>.
+        Tapping compose opens a pre-filled email to <strong>whfilmprotection@gmail.com</strong>.
       </p>
 
       <form id="bookingForm">
@@ -635,6 +807,29 @@
 
   <script>
     (function () {
+      // Top-right 3-dash menu toggle
+      const menuToggleBtn = document.getElementById("menuToggleBtn");
+      const navDrawer = document.getElementById("navDrawer");
+
+      function setMenuOpen(isOpen) {
+        navDrawer.classList.toggle("open", isOpen);
+        menuToggleBtn.setAttribute("aria-expanded", String(isOpen));
+        menuToggleBtn.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+      }
+
+      menuToggleBtn.addEventListener("click", () => {
+        const nextState = !navDrawer.classList.contains("open");
+        setMenuOpen(nextState);
+      });
+
+      navDrawer.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => setMenuOpen(false));
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") setMenuOpen(false);
+      });
+
       // Background availability rotation (4 unavailable days followed by 5 open days, anchored to 2026-12-01)
       const CYCLE_ANCHOR_UTC = Date.UTC(2026, 11, 1);
       const MS_PER_DAY = 86400000;
