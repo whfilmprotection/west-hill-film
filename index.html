@@ -448,16 +448,16 @@
       <section class="panel" id="services">
         <h2>Services &amp; Scaled Starting Prices</h2>
         <p class="lead">
-          Final pricing scales by vehicle size, window count, film grade, and custom design complexity. Multi-service bundles
+          Pricing scales by body style, glass curvature, film grade, and custom design complexity. Multi-service bundles
           receive a 10% package discount.
         </p>
         <div class="svc-stack">
           <div class="svc-card">
             <div>
               <div class="svc-title">Rear-Window Automotive Tint</div>
-              <div class="svc-desc">Multiple VLT shades &amp; film tiers for rear glass &amp; rear side windows (no front side or full windshield tint)</div>
+              <div class="svc-desc">Trucks from $220, SUVs from $250, Sedans/Coupes from $280 for sloped rear glass (no front side or full windshield tint)</div>
             </div>
-            <div class="svc-price">Starting at $240</div>
+            <div class="svc-price">Starting at $220</div>
           </div>
           <div class="svc-card">
             <div>
@@ -525,7 +525,7 @@
     <section class="panel" id="booking">
       <h2>Service Estimator &amp; Booking Request</h2>
       <p class="lead">
-        Choose your vehicle or project scale, select services, and pick an open date. Requests send directly to
+        Choose your vehicle style or project tier, select services, and pick an open date. Requests send directly to
         <strong>whfilmprotection@gmail.com</strong>.
       </p>
 
@@ -547,11 +547,12 @@
             <input type="date" id="preferredDate" name="preferredDate" required />
           </div>
           <div class="field">
-            <label for="projectScale">Vehicle Size / Film Tier Scale</label>
-            <select id="projectScale" name="projectScale">
-              <option value="1">Standard (Coupe / Sedan / Standard Film)</option>
-              <option value="1.15">Mid-Size (+15% &bull; Crossover / Small SUV / Premium Shade)</option>
-              <option value="1.3">Large (+30% &bull; Full-Size SUV / Truck / Custom Specialty Film)</option>
+            <label for="vehicleTier">Vehicle Type / Film Tier</label>
+            <select id="vehicleTier" name="vehicleTier">
+              <option value="truck">Pickup Truck (Flat Rear Glass &bull; Tint from $220)</option>
+              <option value="suv">SUV / Crossover / Hatchback (Tint from $250)</option>
+              <option value="sedan">Sedan / Coupe (Sloped Rear Glass &bull; Tint from $280)</option>
+              <option value="premium">Premium Ceramic / Specialty Film Upgrade (+15%)</option>
             </select>
           </div>
         </div>
@@ -576,16 +577,16 @@
           <label>Select Services</label>
           <div class="check-list">
             <div class="check-item">
-              <label><input type="checkbox" class="svc-check" data-base="240" data-name="Rear-Window Automotive Tint" checked /> Rear-Window Automotive Tint</label>
-              <span class="svc-price" id="priceTintLabel">From $240</span>
+              <label><input type="checkbox" class="svc-check" data-service="tint" data-name="Rear-Window Automotive Tint" checked /> Rear-Window Automotive Tint</label>
+              <span class="svc-price" id="priceTintLabel">From $220</span>
             </div>
             <div class="check-item">
-              <label><input type="checkbox" class="svc-check" data-base="85" data-name="Windshield Sun Strip / Brow" /> Windshield Sun Strip / Brow</label>
+              <label><input type="checkbox" class="svc-check" data-service="brow" data-name="Windshield Sun Strip / Brow" /> Windshield Sun Strip / Brow</label>
               <span class="svc-price" id="priceBrowLabel">From $85</span>
             </div>
             <div class="check-item">
-              <label><input type="checkbox" class="svc-check" data-base="320" data-name="Exterior Windshield PPF" /> Exterior Windshield PPF</label>
-              <span class="svc-price" id="pricePpfLabel">From $320</span>
+              <label><input type="checkbox" class="svc-check" data-service="ppf" data-name="Exterior Windshield PPF" /> Exterior Windshield PPF</label>
+              <span class="svc-price" id="pricePpfLabel">From $350</span>
             </div>
             <div class="check-item">
               <label><input type="checkbox" class="svc-check" data-flat="true" data-name="Residential / Commercial Flat Glass" /> Residential / Commercial Flat Glass</label>
@@ -596,13 +597,13 @@
 
         <div class="field">
           <label for="vehicleOrProject">Vehicle Year/Make/Model, Desired Shade, or Window Details</label>
-          <textarea id="vehicleOrProject" name="vehicleOrProject" rows="3" placeholder="Example: 2024 SUV rear tint (20%) + windshield brow, or custom frosted entry glass dimensions..."></textarea>
+          <textarea id="vehicleOrProject" name="vehicleOrProject" rows="3" placeholder="Example: 2024 F-150 rear tint (20%) + windshield brow, or custom frosted entry glass dimensions..."></textarea>
         </div>
 
         <div class="totals" aria-live="polite">
-          <div class="t-row"><span>Estimated Subtotal</span><span id="subtotalVal">$240</span></div>
+          <div class="t-row"><span>Estimated Subtotal</span><span id="subtotalVal">$220</span></div>
           <div class="t-row"><span>Bundle Discount (10% on 2+ items)</span><span id="discountVal">-$0</span></div>
-          <div class="t-grand"><span>Starting Estimate</span><span id="totalVal">$240</span></div>
+          <div class="t-grand"><span>Starting Estimate</span><span id="totalVal">$220</span></div>
           <div class="scale-note">Estimate scales cleanly to the nearest $5. Exact quote confirmed after reviewing vehicle or glass specs.</div>
         </div>
 
@@ -638,6 +639,14 @@
         "July", "August", "September", "October", "November", "December"
       ];
       const dows = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+      // Clean $5-increment pricing by vehicle type / film tier
+      const TIER_PRICING = {
+        truck:   { tint: 220, brow: 85,  ppf: 350 },
+        suv:     { tint: 250, brow: 85,  ppf: 350 },
+        sedan:   { tint: 280, brow: 85,  ppf: 320 },
+        premium: { tint: 320, brow: 100, ppf: 380 }
+      };
 
       function pad(n) { return String(n).padStart(2, "0"); }
       function formatDateStr(y, m, d) { return `${y}-${pad(m + 1)}-${pad(d)}`; }
@@ -770,7 +779,7 @@
       });
 
       const svcChecks = Array.from(document.querySelectorAll(".svc-check"));
-      const projectScaleSelect = document.getElementById("projectScale");
+      const vehicleTierSelect = document.getElementById("vehicleTier");
       const flatFilmStyleSelect = document.getElementById("flatFilmStyle");
       const flatSqFtInput = document.getElementById("flatSqFt");
       const subtotalVal = document.getElementById("subtotalVal");
@@ -783,17 +792,14 @@
       const priceFlatLabel = document.getElementById("priceFlatLabel");
 
       function calculateEstimate() {
-        const scale = Number(projectScaleSelect.value) || 1;
+        const tierKey = vehicleTierSelect.value || "truck";
+        const rates = TIER_PRICING[tierKey] || TIER_PRICING.truck;
         const flatRate = Number(flatFilmStyleSelect.value) || 15;
         const sqft = Math.max(0, Number(flatSqFtInput.value) || 0);
 
-        const scaledTint = roundNice(240 * scale);
-        const scaledBrow = roundNice(85 * scale);
-        const scaledPpf = roundNice(320 * scale);
-
-        priceTintLabel.textContent = `From $${scaledTint}`;
-        priceBrowLabel.textContent = `From $${scaledBrow}`;
-        pricePpfLabel.textContent = `From $${scaledPpf}`;
+        priceTintLabel.textContent = `From $${rates.tint}`;
+        priceBrowLabel.textContent = `From $${rates.brow}`;
+        pricePpfLabel.textContent = `From $${rates.ppf}`;
         priceFlatLabel.textContent = `From $${flatRate} / sq ft`;
 
         let selectedCount = 0;
@@ -811,10 +817,10 @@
             subtotal += lineCost;
             selectedNames.push(`${name} — ${styleLabel} (${sqft} sq ft = $${lineCost})`);
           } else {
-            const base = Number(cb.dataset.base || 0);
-            const scaledPrice = roundNice(base * scale);
-            subtotal += scaledPrice;
-            selectedNames.push(`${name} (Est. $${scaledPrice})`);
+            const svcType = cb.dataset.service;
+            const itemPrice = rates[svcType] || 0;
+            subtotal += itemPrice;
+            selectedNames.push(`${name} (Est. $${itemPrice})`);
           }
         });
 
@@ -828,7 +834,7 @@
       }
 
       svcChecks.forEach((cb) => cb.addEventListener("change", calculateEstimate));
-      projectScaleSelect.addEventListener("change", calculateEstimate);
+      vehicleTierSelect.addEventListener("change", calculateEstimate);
       flatFilmStyleSelect.addEventListener("change", calculateEstimate);
       flatSqFtInput.addEventListener("input", calculateEstimate);
 
@@ -838,7 +844,7 @@
         const contact = document.getElementById("clientEmail").value.trim();
         const dateVal = dateInput.value;
         const details = document.getElementById("vehicleOrProject").value.trim();
-        const scaleText = projectScaleSelect.options[projectScaleSelect.selectedIndex].text;
+        const tierText = vehicleTierSelect.options[vehicleTierSelect.selectedIndex].text;
         const est = calculateEstimate();
 
         const subject = encodeURIComponent(`Booking Request: ${name || "Client"} (${dateVal || "Flexible Date"})`);
@@ -848,9 +854,9 @@
           `Name: ${name}`,
           `Contact: ${contact}`,
           `Preferred Date: ${dateVal || "Not specified"}`,
-          `Size / Tier Scale: ${scaleText}`,
+          `Vehicle / Film Tier: ${tierText}`,
           `Services: ${est.selectedNames.length ? est.selectedNames.join(", ") : "None selected"}`,
-          `Starting Estimate: $${est.total} (Subtotal $${est.subtotal}, Discount -$${est.discount})`,
+          `Starting Estimate: $${est.total} (Subtotal $${est.subtotal}, 10% Bundle Discount -$${est.discount})`,
           `Vehicle / Window Details: ${details || "None provided"}`,
           "",
           "Note: Studio bay location in West Hill, Regina is shared upon confirmation."
