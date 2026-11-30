@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>West Hill Film &amp; Protection | Regina Window Tint, Windshield PPF &amp; Flat Glass</title>
+  <title>West Hill Film &amp; Protection | Regina Window Tint, Windshield PPF &amp; Custom Films</title>
   <style>
     :root {
       --bg: #07090e;
@@ -183,7 +183,23 @@
 
     .svc-title { font-weight: 700; font-size: 0.94rem; }
     .svc-desc { font-size: 0.82rem; color: var(--sub); margin-top: 2px; }
-    .svc-price { font-weight: 700; color: var(--accent); font-size: 0.92rem; white-space: nowrap; }
+    .svc-price { font-weight: 700; color: var(--accent); font-size: 0.88rem; white-space: nowrap; text-align: right; }
+
+    .film-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .film-tag {
+      font-size: 0.75rem;
+      color: var(--sub);
+      background: var(--card-elev);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px 10px;
+    }
 
     .cal-top {
       display: flex;
@@ -368,6 +384,12 @@
       color: var(--ink);
     }
 
+    .scale-note {
+      font-size: 0.78rem;
+      color: var(--sub);
+      margin-top: 6px;
+    }
+
     footer {
       padding: 14px 4px;
       color: var(--sub);
@@ -411,8 +433,8 @@
       <h1>Precision Film &amp; Protection for Vehicles &amp; Windows</h1>
       <p class="lead">
         Sole proprietorship operated by Austin Strauss in West Hill, Regina, SK. Specializing in rear-window automotive tint,
-        Saskatchewan highway windshield PPF, and residential/commercial flat-glass films. Exact studio bay location is shared
-        only after an appointment is confirmed.
+        windshield sun strips (brows), Saskatchewan highway windshield PPF, and a wide selection of residential and commercial
+        window films in custom designs, shades, and finishes. Exact studio bay location is shared once an appointment is confirmed.
       </p>
       <div class="actions">
         <a class="btn btn-main" href="#booking">Check Dates &amp; Request Quote</a>
@@ -424,45 +446,55 @@
 
     <div class="two-col">
       <section class="panel" id="services">
-        <h2>Services &amp; Starting Estimates</h2>
+        <h2>Services &amp; Scaled Starting Prices</h2>
         <p class="lead">
-          Scheduled around operator shift rotations. Multi-service bundles receive a 10% package discount in the estimator.
+          Final pricing scales by vehicle size, window count, film grade, and custom design complexity. Multi-service bundles
+          receive a 10% package discount.
         </p>
         <div class="svc-stack">
           <div class="svc-card">
             <div>
               <div class="svc-title">Rear-Window Automotive Tint</div>
-              <div class="svc-desc">Rear glass &amp; rear side windows (no front side or windshield tint)</div>
+              <div class="svc-desc">Multiple VLT shades &amp; film tiers for rear glass &amp; rear side windows (no front side or full windshield tint)</div>
             </div>
-            <div class="svc-price">$240</div>
+            <div class="svc-price">Starting at $240</div>
+          </div>
+          <div class="svc-card">
+            <div>
+              <div class="svc-title">Windshield Sun Strip / Brow</div>
+              <div class="svc-desc">Glare-reducing top windshield brow in your choice of tint shade</div>
+            </div>
+            <div class="svc-price">Starting at $85</div>
           </div>
           <div class="svc-card">
             <div>
               <div class="svc-title">Exterior Windshield PPF</div>
-              <div class="svc-desc">Impact &amp; stone-chip protection built for SK highways</div>
+              <div class="svc-desc">Impact &amp; stone-chip protection scaled to windshield size &amp; curvature</div>
             </div>
-            <div class="svc-price">$320</div>
+            <div class="svc-price">Starting at $320</div>
           </div>
           <div class="svc-card">
             <div>
-              <div class="svc-title">Silver Reflective Flat Glass</div>
-              <div class="svc-desc">Solar heat &amp; glare reduction for residential/commercial glass</div>
+              <div class="svc-title">Residential &amp; Commercial Flat Glass</div>
+              <div class="svc-desc">Custom designs, solar tints, privacy shades, reflective, frosted, dusted &amp; decorative patterns</div>
             </div>
-            <div class="svc-price">$18 / sq ft</div>
+            <div class="svc-price">Starting at $15 / sq ft</div>
           </div>
-          <div class="svc-card">
-            <div>
-              <div class="svc-title">Decorative Frost Flat Glass</div>
-              <div class="svc-desc">Privacy &amp; diffused daylight for entryways, baths &amp; offices</div>
-            </div>
-            <div class="svc-price">$15 / sq ft</div>
-          </div>
+        </div>
+
+        <div class="film-tags" aria-label="Available film styles">
+          <span class="film-tag">Multiple Tint Shades (5%–70%)</span>
+          <span class="film-tag">Custom Cut Designs</span>
+          <span class="film-tag">Solar Heat Control</span>
+          <span class="film-tag">Silver &amp; Dual-Reflective</span>
+          <span class="film-tag">Frosted &amp; Dusted Privacy</span>
+          <span class="film-tag">Decorative Patterns &amp; Bands</span>
         </div>
       </section>
 
       <section class="panel" id="availability">
-        <h2>Shift-Aware Availability</h2>
-        <p class="lead">Perpetual 9-day rotation (2 Day + 2 Night grey shifts, 5 days off)</p>
+        <h2>Booking Availability</h2>
+        <p class="lead">Select an open date below to request your appointment.</p>
 
         <div class="cal-top">
           <button type="button" class="arrow-btn" id="prevMonthBtn" aria-label="Previous month">&larr;</button>
@@ -474,8 +506,6 @@
           <button type="button" class="chip" data-jump="2026-12">Dec 2026</button>
           <button type="button" class="chip" data-jump="2027-01">Jan 2027</button>
           <button type="button" class="chip" data-jump="2027-02">Feb 2027</button>
-          <button type="button" class="chip on" id="presetGreyBtn">2D/2N Grey Shifts: On</button>
-          <button type="button" class="chip" id="clearOverridesBtn">Reset Overrides</button>
         </div>
 
         <div class="legend">
@@ -487,7 +517,7 @@
         <div class="grid" id="calendarGrid" role="grid" aria-label="Availability calendar"></div>
 
         <div class="notice" id="calendarStatus">
-          Tap any available date to select it for your booking request.
+          Tap any green date to select it for your booking request.
         </div>
       </section>
     </div>
@@ -495,7 +525,7 @@
     <section class="panel" id="booking">
       <h2>Service Estimator &amp; Booking Request</h2>
       <p class="lead">
-        Select services, enter square footage if adding flat glass, and pick an open date. Requests go to
+        Choose your vehicle or project scale, select services, and pick an open date. Requests send directly to
         <strong>whfilmprotection@gmail.com</strong>.
       </p>
 
@@ -517,6 +547,26 @@
             <input type="date" id="preferredDate" name="preferredDate" required />
           </div>
           <div class="field">
+            <label for="projectScale">Vehicle Size / Film Tier Scale</label>
+            <select id="projectScale" name="projectScale">
+              <option value="1">Standard (Coupe / Sedan / Standard Film)</option>
+              <option value="1.15">Mid-Size (+15% &bull; Crossover / Small SUV / Premium Shade)</option>
+              <option value="1.3">Large (+30% &bull; Full-Size SUV / Truck / Custom Specialty Film)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="field">
+            <label for="flatFilmStyle">Flat-Glass Film Style (if applicable)</label>
+            <select id="flatFilmStyle" name="flatFilmStyle">
+              <option value="15" data-label="Decorative Frost / Privacy ($15+/sq ft)">Decorative Frost / Privacy — Starting at $15 / sq ft</option>
+              <option value="17" data-label="Solar Control Tint / Custom Shade ($17+/sq ft)">Solar Control Tint / Custom Shade — Starting at $17 / sq ft</option>
+              <option value="18" data-label="Silver / Dual-Reflective Film ($18+/sq ft)">Silver / Dual-Reflective Film — Starting at $18 / sq ft</option>
+              <option value="22" data-label="Custom Pattern / Specialty Design ($22+/sq ft)">Custom Pattern / Specialty Design — Starting at $22 / sq ft</option>
+            </select>
+          </div>
+          <div class="field">
             <label for="flatSqFt">Flat-Glass Area (sq ft, if applicable)</label>
             <input type="number" id="flatSqFt" name="flatSqFt" min="0" step="1" value="0" />
           </div>
@@ -526,37 +576,38 @@
           <label>Select Services</label>
           <div class="check-list">
             <div class="check-item">
-              <label><input type="checkbox" class="svc-check" data-price="240" data-name="Rear-Window Automotive Tint" checked /> Rear-Window Automotive Tint</label>
-              <span class="svc-price">$240</span>
+              <label><input type="checkbox" class="svc-check" data-base="240" data-name="Rear-Window Automotive Tint" checked /> Rear-Window Automotive Tint</label>
+              <span class="svc-price" id="priceTintLabel">From $240</span>
             </div>
             <div class="check-item">
-              <label><input type="checkbox" class="svc-check" data-price="320" data-name="Exterior Windshield PPF" /> Exterior Windshield PPF</label>
-              <span class="svc-price">$320</span>
+              <label><input type="checkbox" class="svc-check" data-base="85" data-name="Windshield Sun Strip / Brow" /> Windshield Sun Strip / Brow</label>
+              <span class="svc-price" id="priceBrowLabel">From $85</span>
             </div>
             <div class="check-item">
-              <label><input type="checkbox" class="svc-check" data-rate="18" data-unit="sqft" data-name="Silver Reflective Flat Glass" /> Silver Reflective Flat Glass</label>
-              <span class="svc-price">$18 / sq ft</span>
+              <label><input type="checkbox" class="svc-check" data-base="320" data-name="Exterior Windshield PPF" /> Exterior Windshield PPF</label>
+              <span class="svc-price" id="pricePpfLabel">From $320</span>
             </div>
             <div class="check-item">
-              <label><input type="checkbox" class="svc-check" data-rate="15" data-unit="sqft" data-name="Decorative Frost Flat Glass" /> Decorative Frost Flat Glass</label>
-              <span class="svc-price">$15 / sq ft</span>
+              <label><input type="checkbox" class="svc-check" data-flat="true" data-name="Residential / Commercial Flat Glass" /> Residential / Commercial Flat Glass</label>
+              <span class="svc-price" id="priceFlatLabel">From $15 / sq ft</span>
             </div>
           </div>
         </div>
 
         <div class="field">
-          <label for="vehicleOrProject">Vehicle Year/Make/Model or Window Details</label>
-          <textarea id="vehicleOrProject" name="vehicleOrProject" rows="3" placeholder="Example: Rear glass tint + windshield PPF, or residential/commercial window sizes..."></textarea>
+          <label for="vehicleOrProject">Vehicle Year/Make/Model, Desired Shade, or Window Details</label>
+          <textarea id="vehicleOrProject" name="vehicleOrProject" rows="3" placeholder="Example: 2024 SUV rear tint (20%) + windshield brow, or custom frosted entry glass dimensions..."></textarea>
         </div>
 
         <div class="totals" aria-live="polite">
-          <div class="t-row"><span>Subtotal</span><span id="subtotalVal">$240</span></div>
+          <div class="t-row"><span>Estimated Subtotal</span><span id="subtotalVal">$240</span></div>
           <div class="t-row"><span>Bundle Discount (10% on 2+ items)</span><span id="discountVal">-$0</span></div>
-          <div class="t-grand"><span>Estimated Total</span><span id="totalVal">$240</span></div>
+          <div class="t-grand"><span>Starting Estimate</span><span id="totalVal">$240</span></div>
+          <div class="scale-note">Estimate scales with selected size/tier. Exact quote confirmed after reviewing vehicle or glass specs.</div>
         </div>
 
         <div class="notice ok" id="dateValidationBox">
-          Select a date to verify availability against the 2D/2N shift schedule.
+          Select a date to confirm booking availability.
         </div>
 
         <div class="actions" style="margin-top:12px;">
@@ -574,14 +625,13 @@
 
   <script>
     (function () {
+      // Background availability rotation (4 unavailable days followed by 5 open days, anchored to 2026-12-01)
       const CYCLE_ANCHOR_UTC = Date.UTC(2026, 11, 1);
       const MS_PER_DAY = 86400000;
 
       let viewYear = 2026;
       let viewMonth = 11;
-      let greyPresetActive = true;
       let selectedDateStr = "";
-      const manualOverrides = new Map();
 
       const monthNames = [
         "January", "February", "March", "April", "May", "June",
@@ -592,29 +642,10 @@
       function pad(n) { return String(n).padStart(2, "0"); }
       function formatDateStr(y, m, d) { return `${y}-${pad(m + 1)}-${pad(d)}`; }
 
-      function getGreyShiftType(y, m, d) {
-        if (!greyPresetActive) return null;
+      function isDateUnavailable(y, m, d) {
         const diffDays = Math.floor((Date.UTC(y, m, d) - CYCLE_ANCHOR_UTC) / MS_PER_DAY);
         const mod = ((diffDays % 9) + 9) % 9;
-        if (mod === 0 || mod === 1) return "Day";
-        if (mod === 2 || mod === 3) return "Night";
-        return null;
-      }
-
-      function isDateBlocked(y, m, d) {
-        const dateStr = formatDateStr(y, m, d);
-        if (manualOverrides.has(dateStr)) return manualOverrides.get(dateStr) === "blocked";
-        return getGreyShiftType(y, m, d) !== null;
-      }
-
-      function getDateReason(y, m, d) {
-        const dateStr = formatDateStr(y, m, d);
-        if (manualOverrides.has(dateStr)) {
-          return manualOverrides.get(dateStr) === "blocked" ? "Blocked via manual override" : "Marked available via manual override";
-        }
-        const shift = getGreyShiftType(y, m, d);
-        if (shift) return `Blocked: ${shift} shift (2D/2N rotation)`;
-        return "Available for appointment request";
+        return mod >= 0 && mod <= 3;
       }
 
       const calendarGrid = document.getElementById("calendarGrid");
@@ -627,21 +658,20 @@
         const val = dateInput.value;
         if (!val) {
           dateValidationBox.className = "notice";
-          dateValidationBox.textContent = "Select a date to verify availability against the 2D/2N shift schedule.";
+          dateValidationBox.textContent = "Select a date to confirm booking availability.";
           return;
         }
         const parts = val.split("-").map(Number);
         if (parts.length !== 3 || parts.some(Number.isNaN)) return;
         const [y, mo, day] = parts;
-        const blocked = isDateBlocked(y, mo - 1, day);
-        const reason = getDateReason(y, mo - 1, day);
+        const unavailable = isDateUnavailable(y, mo - 1, day);
 
-        if (blocked) {
+        if (unavailable) {
           dateValidationBox.className = "notice no";
-          dateValidationBox.textContent = `${val} is unavailable (${reason}). Please pick an open off-shift date.`;
+          dateValidationBox.textContent = `${val} is unavailable for booking. Please choose one of the green available dates.`;
         } else {
           dateValidationBox.className = "notice ok";
-          dateValidationBox.textContent = `${val} is open (${reason}).`;
+          dateValidationBox.textContent = `${val} is available for appointment requests.`;
         }
       }
 
@@ -668,12 +698,11 @@
 
         for (let day = 1; day <= daysInMonth; day++) {
           const dateStr = formatDateStr(viewYear, viewMonth, day);
-          const blocked = isDateBlocked(viewYear, viewMonth, day);
-          const shift = getGreyShiftType(viewYear, viewMonth, day);
+          const unavailable = isDateUnavailable(viewYear, viewMonth, day);
           const btn = document.createElement("button");
           btn.type = "button";
-          btn.className = `day ${blocked ? "no" : "ok"}${selectedDateStr === dateStr ? " sel" : ""}`;
-          btn.setAttribute("aria-label", `${dateStr}, ${blocked ? "Unavailable" : "Available"}`);
+          btn.className = `day ${unavailable ? "no" : "ok"}${selectedDateStr === dateStr ? " sel" : ""}`;
+          btn.setAttribute("aria-label", `${dateStr}, ${unavailable ? "Unavailable" : "Available"}`);
 
           const numSpan = document.createElement("span");
           numSpan.textContent = day;
@@ -681,24 +710,18 @@
 
           const tagSpan = document.createElement("span");
           tagSpan.className = "day-sub";
-          if (manualOverrides.has(dateStr)) {
-            tagSpan.textContent = manualOverrides.get(dateStr) === "blocked" ? "X (Man)" : "Open (Man)";
-          } else if (shift) {
-            tagSpan.textContent = shift === "Day" ? "X Day" : "X Night";
-          } else {
-            tagSpan.textContent = "Open";
-          }
+          tagSpan.textContent = unavailable ? "Booked" : "Open";
           btn.appendChild(tagSpan);
 
           btn.addEventListener("click", () => {
             selectedDateStr = dateStr;
-            if (!blocked) {
+            if (!unavailable) {
               dateInput.value = dateStr;
               calendarStatus.className = "notice ok";
-              calendarStatus.textContent = `Selected ${dateStr} (${getDateReason(viewYear, viewMonth, day)}).`;
+              calendarStatus.textContent = `Selected ${dateStr} — available to request.`;
             } else {
               calendarStatus.className = "notice no";
-              calendarStatus.textContent = `${dateStr} is unavailable (${getDateReason(viewYear, viewMonth, day)}).`;
+              calendarStatus.textContent = `${dateStr} is unavailable for booking. Please pick a green Open date.`;
             }
             updateDateValidation();
             renderCalendar();
@@ -734,23 +757,6 @@
         });
       });
 
-      const presetGreyBtn = document.getElementById("presetGreyBtn");
-      presetGreyBtn.addEventListener("click", () => {
-        greyPresetActive = !greyPresetActive;
-        presetGreyBtn.classList.toggle("on", greyPresetActive);
-        presetGreyBtn.textContent = greyPresetActive ? "2D/2N Grey Shifts: On" : "2D/2N Grey Shifts: Off";
-        updateDateValidation();
-        renderCalendar();
-      });
-
-      document.getElementById("clearOverridesBtn").addEventListener("click", () => {
-        manualOverrides.clear();
-        calendarStatus.className = "notice";
-        calendarStatus.textContent = "Manual overrides cleared. Showing perpetual 2D/2N grey shift pattern.";
-        updateDateValidation();
-        renderCalendar();
-      });
-
       dateInput.addEventListener("change", () => {
         selectedDateStr = dateInput.value;
         const parts = dateInput.value.split("-").map(Number);
@@ -763,13 +769,32 @@
       });
 
       const svcChecks = Array.from(document.querySelectorAll(".svc-check"));
+      const projectScaleSelect = document.getElementById("projectScale");
+      const flatFilmStyleSelect = document.getElementById("flatFilmStyle");
       const flatSqFtInput = document.getElementById("flatSqFt");
       const subtotalVal = document.getElementById("subtotalVal");
       const discountVal = document.getElementById("discountVal");
       const totalVal = document.getElementById("totalVal");
 
+      const priceTintLabel = document.getElementById("priceTintLabel");
+      const priceBrowLabel = document.getElementById("priceBrowLabel");
+      const pricePpfLabel = document.getElementById("pricePpfLabel");
+      const priceFlatLabel = document.getElementById("priceFlatLabel");
+
       function calculateEstimate() {
+        const scale = Number(projectScaleSelect.value) || 1;
+        const flatRate = Number(flatFilmStyleSelect.value) || 15;
         const sqft = Math.max(0, Number(flatSqFtInput.value) || 0);
+
+        const scaledTint = Math.round(240 * scale);
+        const scaledBrow = Math.round(85 * scale);
+        const scaledPpf = Math.round(320 * scale);
+
+        priceTintLabel.textContent = `From $${scaledTint}`;
+        priceBrowLabel.textContent = `From $${scaledBrow}`;
+        pricePpfLabel.textContent = `From $${scaledPpf}`;
+        priceFlatLabel.textContent = `From $${flatRate} / sq ft`;
+
         let selectedCount = 0;
         let subtotal = 0;
         const selectedNames = [];
@@ -777,16 +802,18 @@
         svcChecks.forEach((cb) => {
           if (!cb.checked) return;
           selectedCount += 1;
-          const fixed = Number(cb.dataset.price || 0);
-          const rate = Number(cb.dataset.rate || 0);
           const name = cb.dataset.name;
-          if (fixed > 0) {
-            subtotal += fixed;
-            selectedNames.push(`${name} ($${fixed})`);
-          } else if (rate > 0) {
-            const lineCost = rate * sqft;
+          if (cb.dataset.flat === "true") {
+            const lineCost = Math.round(flatRate * sqft);
+            const styleOption = flatFilmStyleSelect.options[flatFilmStyleSelect.selectedIndex];
+            const styleLabel = styleOption ? styleOption.dataset.label : `$${flatRate}/sq ft`;
             subtotal += lineCost;
-            selectedNames.push(`${name} (${sqft} sq ft @ $${rate}/sq ft = $${lineCost})`);
+            selectedNames.push(`${name} — ${styleLabel} (${sqft} sq ft = $${lineCost})`);
+          } else {
+            const base = Number(cb.dataset.base || 0);
+            const scaledPrice = Math.round(base * scale);
+            subtotal += scaledPrice;
+            selectedNames.push(`${name} (Est. $${scaledPrice})`);
           }
         });
 
@@ -800,6 +827,8 @@
       }
 
       svcChecks.forEach((cb) => cb.addEventListener("change", calculateEstimate));
+      projectScaleSelect.addEventListener("change", calculateEstimate);
+      flatFilmStyleSelect.addEventListener("change", calculateEstimate);
       flatSqFtInput.addEventListener("input", calculateEstimate);
 
       document.getElementById("bookingForm").addEventListener("submit", (e) => {
@@ -808,6 +837,7 @@
         const contact = document.getElementById("clientEmail").value.trim();
         const dateVal = dateInput.value;
         const details = document.getElementById("vehicleOrProject").value.trim();
+        const scaleText = projectScaleSelect.options[projectScaleSelect.selectedIndex].text;
         const est = calculateEstimate();
 
         const subject = encodeURIComponent(`Booking Request: ${name || "Client"} (${dateVal || "Flexible Date"})`);
@@ -817,8 +847,9 @@
           `Name: ${name}`,
           `Contact: ${contact}`,
           `Preferred Date: ${dateVal || "Not specified"}`,
+          `Size / Tier Scale: ${scaleText}`,
           `Services: ${est.selectedNames.length ? est.selectedNames.join(", ") : "None selected"}`,
-          `Estimated Total: $${est.total} (Subtotal $${est.subtotal}, Discount -$${est.discount})`,
+          `Starting Estimate: $${est.total} (Subtotal $${est.subtotal}, Discount -$${est.discount})`,
           `Vehicle / Window Details: ${details || "None provided"}`,
           "",
           "Note: Studio bay location in West Hill, Regina is shared upon confirmation."
