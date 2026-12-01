@@ -714,7 +714,7 @@
 
       <section class="panel" id="availability">
         <h2>Booking Availability</h2>
-        <p class="lead">Select an open green date below for your booking request. Crossed-out dates are booked or holidays.</p>
+        <p class="lead">Select an open green date below for your booking request. Booked and holiday dates are crossed out.</p>
 
         <div class="cal-top">
           <button type="button" class="arrow-btn" id="prevMonthBtn" aria-label="Previous month">&larr;</button>
@@ -729,7 +729,7 @@
         </div>
 
         <div class="legend">
-          <span class="legend-item"><i class="sq sq-no"></i> Crossed Out / Holiday</span>
+          <span class="legend-item"><i class="sq sq-no"></i> Booked / Holiday</span>
           <span class="legend-item"><i class="sq sq-ok"></i> Available</span>
           <span class="legend-item"><i class="sq sq-sel"></i> Selected</span>
         </div>
@@ -1007,8 +1007,8 @@
 
         if (unavailable) {
           const msg = holiday
-            ? `${dateStr} (${holiday}) is crossed out / booked for the holiday. Please choose a green available date.`
-            : `${dateStr} is crossed out / unavailable for booking. Please choose one of the green available dates.`;
+            ? `${dateStr} (${holiday}) is booked for the holiday. Please choose a green available date.`
+            : `${dateStr} is booked / unavailable. Please choose one of the green available dates.`;
           dateValidationBox.className = "notice no";
           dateValidationBox.textContent = msg;
           calendarStatus.className = "notice no";
@@ -1050,7 +1050,7 @@
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = `day ${unavailable ? "no" : "ok"}${selectedDateStr === dateStr ? " sel" : ""}`;
-          btn.setAttribute("aria-label", `${dateStr}${holiday ? `, ${holiday}` : ""}, ${unavailable ? "Crossed out / Booked" : "Available"}`);
+          btn.setAttribute("aria-label", `${dateStr}${holiday ? `, ${holiday}` : ""}, ${unavailable ? "Booked / Holiday" : "Available"}`);
 
           const numSpan = document.createElement("span");
           numSpan.className = "day-num";
