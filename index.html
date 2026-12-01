@@ -434,9 +434,21 @@
 
     .day.blank { background: transparent; border-color: transparent; cursor: default; }
     .day.no { background: var(--no-bg); border-color: var(--no-line); color: var(--no-ink); }
+    .day.no .day-num { text-decoration: line-through; text-decoration-thickness: 1.5px; }
     .day.ok { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok-ink); }
     .day.sel { outline: 2px solid var(--accent); color: #fff; }
     .day-sub { font-size: 0.62rem; margin-top: 1px; }
+
+    .inline-cal-box {
+      background: var(--card-elev);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .inline-cal-box .grid { gap: 4px; }
+    .inline-cal-box .day { min-height: 42px; font-size: 0.8rem; }
 
     .notice {
       margin-top: 12px;
@@ -453,15 +465,31 @@
     .field { margin-bottom: 12px; }
     label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 5px; }
 
+    .custom-flat-box {
+      background: var(--card-elev);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .custom-flat-box .field:last-child { margin-bottom: 0; }
+
     input, select, textarea {
       width: 100%;
       padding: 10px 12px;
       border-radius: 10px;
       border: 1px solid var(--line);
-      background: var(--card-elev);
+      background: var(--card);
       color: var(--ink);
       font-size: 0.92rem;
       font-family: inherit;
+    }
+
+    .panel > form input,
+    .panel > form select,
+    .panel > form textarea {
+      background: var(--card-elev);
     }
 
     input:focus, select:focus, textarea:focus {
@@ -697,7 +725,7 @@
 
       <section class="panel" id="availability">
         <h2>Booking Availability</h2>
-        <p class="lead">Select an open green date below to fill your preferred appointment date. Holidays are shown as booked.</p>
+        <p class="lead">Select an open green date below to fill your preferred appointment date. Crossed-out dates are booked or holidays.</p>
 
         <div class="cal-top">
           <button type="button" class="arrow-btn" id="prevMonthBtn" aria-label="Previous month">&larr;</button>
@@ -712,7 +740,7 @@
         </div>
 
         <div class="legend">
-          <span class="legend-item"><i class="sq sq-no"></i> Booked / Holiday</span>
+          <span class="legend-item"><i class="sq sq-no"></i> Crossed Out / Holiday</span>
           <span class="legend-item"><i class="sq sq-ok"></i> Available</span>
           <span class="legend-item"><i class="sq sq-sel"></i> Selected</span>
         </div>
@@ -748,6 +776,7 @@
           <div class="field">
             <label for="preferredDate">Preferred Date (YYYY-MM-DD)</label>
             <input type="date" id="preferredDate" name="preferredDate" required />
+            <div class="scale-note">Use the crossed-out/open date grid right below to pick a date and see blocked days.</div>
           </div>
           <div class="field">
             <label for="vehicleTier">Vehicle Type (Automotive Only)</label>
@@ -758,6 +787,20 @@
               <option value="sedan">Sedan / Coupe (Sloped Rear Glass &bull; Tint from $280)</option>
             </select>
           </div>
+        </div>
+
+        <div class="inline-cal-box" aria-label="Preferred Date visual calendar">
+          <div class="cal-top" style="margin:0 0 8px;">
+            <button type="button" class="arrow-btn" id="formPrevMonthBtn" aria-label="Previous month for preferred date">&larr;</button>
+            <span class="cal-month" id="formMonthLabel">December 2026</span>
+            <button type="button" class="arrow-btn" id="formNextMonthBtn" aria-label="Next month for preferred date">&rarr;</button>
+          </div>
+          <div class="legend" style="margin-bottom:8px;">
+            <span class="legend-item"><i class="sq sq-no"></i> Crossed Out / Holiday</span>
+            <span class="legend-item"><i class="sq sq-ok"></i> Available to Pick</span>
+            <span class="legend-item"><i class="sq sq-sel"></i> Preferred Date</span>
+          </div>
+          <div class="grid" id="formCalendarGrid" role="grid" aria-label="Preferred date calendar"></div>
         </div>
 
         <div class="two-col">
@@ -793,6 +836,13 @@
           </div>
         </div>
 
+        <div class="custom-flat-box">
+          <div class="field">
+            <label for="flatCustomNotes">Custom Flat-Glass Description / Comments</label>
+            <textarea id="flatCustomNotes" name="flatCustomNotes" rows="2" placeholder="Describe any custom shapes, borders, frosted stripes, logos/patterns, number of panes, or window locations..."></textarea>
+          </div>
+        </div>
+
         <div class="field">
           <label>Select Services</label>
           <div class="check-list">
@@ -816,8 +866,8 @@
         </div>
 
         <div class="field">
-          <label for="vehicleOrProject">Vehicle Year/Make/Model, Desired Shade, or Window Details</label>
-          <textarea id="vehicleOrProject" name="vehicleOrProject" rows="3" placeholder="Example: 2024 F-150 rear tint (20%) + windshield brow, or custom frosted entry glass dimensions..."></textarea>
+          <label for="vehicleOrProject">General Vehicle or Project Notes</label>
+          <textarea id="vehicleOrProject" name="vehicleOrProject" rows="3" placeholder="Example: 2024 F-150 rear tint (20%) + windshield brow, or extra notes for your appointment..."></textarea>
         </div>
 
         <div class="totals" aria-live="polite">
@@ -875,6 +925,8 @@
 
       let viewYear = 2026;
       let viewMonth = 11;
+      let formViewYear = 2026;
+      let formViewMonth = 11;
       let selectedDateStr = "";
 
       const monthNames = [
@@ -948,19 +1000,19 @@
         if (target === goodFriday) return "Good Friday";
         if (target === easter) return "Easter Sunday";
 
-        const familyDay = getNthWeekdayOfMonthUTC(y, 1, 1, 3); // 3rd Monday in Feb (SK Family Day)
+        const familyDay = getNthWeekdayOfMonthUTC(y, 1, 1, 3);
         if (target === familyDay) return "Family Day";
 
-        const victoriaDay = getLastWeekdayOfMonthUTC(y, 4, 1) - 7 * MS_PER_DAY; // Monday before May 25
+        const victoriaDay = getLastWeekdayOfMonthUTC(y, 4, 1) - 7 * MS_PER_DAY;
         if (target === victoriaDay) return "Victoria Day";
 
-        const civicHoliday = getNthWeekdayOfMonthUTC(y, 7, 1, 1); // 1st Monday in Aug (SK Day)
+        const civicHoliday = getNthWeekdayOfMonthUTC(y, 7, 1, 1);
         if (target === civicHoliday) return "Saskatchewan Day";
 
-        const labourDay = getNthWeekdayOfMonthUTC(y, 8, 1, 1); // 1st Monday in Sep
+        const labourDay = getNthWeekdayOfMonthUTC(y, 8, 1, 1);
         if (target === labourDay) return "Labour Day";
 
-        const thanksgiving = getNthWeekdayOfMonthUTC(y, 9, 1, 2); // 2nd Monday in Oct
+        const thanksgiving = getNthWeekdayOfMonthUTC(y, 9, 1, 2);
         if (target === thanksgiving) return "Thanksgiving";
 
         return null;
@@ -975,6 +1027,8 @@
 
       const calendarGrid = document.getElementById("calendarGrid");
       const monthLabel = document.getElementById("monthLabel");
+      const formCalendarGrid = document.getElementById("formCalendarGrid");
+      const formMonthLabel = document.getElementById("formMonthLabel");
       const calendarStatus = document.getElementById("calendarStatus");
       const dateInput = document.getElementById("preferredDate");
       const dateValidationBox = document.getElementById("dateValidationBox");
@@ -995,45 +1049,70 @@
         if (unavailable) {
           dateValidationBox.className = "notice no";
           dateValidationBox.textContent = holiday
-            ? `${val} (${holiday}) is marked booked for the holiday. Please choose a green available date.`
-            : `${val} is unavailable for booking. Please choose one of the green available dates.`;
+            ? `${val} (${holiday}) is crossed out / booked for the holiday. Please choose a green available date.`
+            : `${val} is crossed out / unavailable for booking. Please choose one of the green available dates.`;
         } else {
           dateValidationBox.className = "notice ok";
           dateValidationBox.textContent = `${val} is available for appointment requests.`;
         }
       }
 
-      function renderCalendar() {
-        monthLabel.textContent = `${monthNames[viewMonth]} ${viewYear}`;
-        calendarGrid.innerHTML = "";
+      function handleDateClick(dateStr, y, m, day) {
+        selectedDateStr = dateStr;
+        viewYear = y;
+        viewMonth = m;
+        formViewYear = y;
+        formViewMonth = m;
+
+        const holiday = getHolidayName(y, m, day);
+        const unavailable = isDateUnavailable(y, m, day);
+
+        if (!unavailable) {
+          dateInput.value = dateStr;
+          calendarStatus.className = "notice ok";
+          calendarStatus.textContent = `Selected ${dateStr} — available to request.`;
+        } else {
+          calendarStatus.className = "notice no";
+          calendarStatus.textContent = holiday
+            ? `${dateStr} (${holiday}) is crossed out / booked for the holiday. Please pick a green Open date.`
+            : `${dateStr} is crossed out / unavailable for booking. Please pick a green Open date.`;
+        }
+        updateDateValidation();
+        renderCalendars();
+      }
+
+      function renderSingleCalendar(gridEl, labelEl, yearVal, monthVal) {
+        labelEl.textContent = `${monthNames[monthVal]} ${yearVal}`;
+        gridEl.innerHTML = "";
 
         dows.forEach((d) => {
           const el = document.createElement("div");
           el.className = "dow";
           el.textContent = d;
-          calendarGrid.appendChild(el);
+          gridEl.appendChild(el);
         });
 
-        const firstDayOfWeek = new Date(viewYear, viewMonth, 1).getDay();
-        const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+        const firstDayOfWeek = new Date(yearVal, monthVal, 1).getDay();
+        const daysInMonth = new Date(yearVal, monthVal + 1, 0).getDate();
 
         for (let i = 0; i < firstDayOfWeek; i++) {
           const empty = document.createElement("div");
           empty.className = "day blank";
           empty.setAttribute("aria-hidden", "true");
-          calendarGrid.appendChild(empty);
+          gridEl.appendChild(empty);
         }
 
         for (let day = 1; day <= daysInMonth; day++) {
-          const dateStr = formatDateStr(viewYear, viewMonth, day);
-          const holiday = getHolidayName(viewYear, viewMonth, day);
-          const unavailable = isDateUnavailable(viewYear, viewMonth, day);
+          const dateStr = formatDateStr(yearVal, monthVal, day);
+          const holiday = getHolidayName(yearVal, monthVal, day);
+          const unavailable = isDateUnavailable(yearVal, monthVal, day);
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = `day ${unavailable ? "no" : "ok"}${selectedDateStr === dateStr ? " sel" : ""}`;
-          btn.setAttribute("aria-label", `${dateStr}${holiday ? `, ${holiday}` : ""}, ${unavailable ? "Booked" : "Available"}`);
+          btn.setAttribute("aria-label", `${dateStr}${holiday ? `, ${holiday}` : ""}, ${unavailable ? "Crossed out / Booked" : "Available"}`);
 
           const numSpan = document.createElement("span");
+          numSpan.className = "day-num";
           numSpan.textContent = day;
           btn.appendChild(numSpan);
 
@@ -1042,24 +1121,14 @@
           tagSpan.textContent = holiday ? "Holiday" : (unavailable ? "Booked" : "Open");
           btn.appendChild(tagSpan);
 
-          btn.addEventListener("click", () => {
-            selectedDateStr = dateStr;
-            if (!unavailable) {
-              dateInput.value = dateStr;
-              calendarStatus.className = "notice ok";
-              calendarStatus.textContent = `Selected ${dateStr} — available to request.`;
-            } else {
-              calendarStatus.className = "notice no";
-              calendarStatus.textContent = holiday
-                ? `${dateStr} (${holiday}) is marked booked for the holiday. Please pick a green Open date.`
-                : `${dateStr} is unavailable for booking. Please pick a green Open date.`;
-            }
-            updateDateValidation();
-            renderCalendar();
-          });
-
-          calendarGrid.appendChild(btn);
+          btn.addEventListener("click", () => handleDateClick(dateStr, yearVal, monthVal, day));
+          gridEl.appendChild(btn);
         }
+      }
+
+      function renderCalendars() {
+        renderSingleCalendar(calendarGrid, monthLabel, viewYear, viewMonth);
+        renderSingleCalendar(formCalendarGrid, formMonthLabel, formViewYear, formViewMonth);
 
         document.querySelectorAll("[data-jump]").forEach((chip) => {
           const [jy, jm] = chip.getAttribute("data-jump").split("-").map(Number);
@@ -1070,13 +1139,33 @@
       document.getElementById("prevMonthBtn").addEventListener("click", () => {
         viewMonth -= 1;
         if (viewMonth < 0) { viewMonth = 11; viewYear -= 1; }
-        renderCalendar();
+        formViewYear = viewYear;
+        formViewMonth = viewMonth;
+        renderCalendars();
       });
 
       document.getElementById("nextMonthBtn").addEventListener("click", () => {
         viewMonth += 1;
         if (viewMonth > 11) { viewMonth = 0; viewYear += 1; }
-        renderCalendar();
+        formViewYear = viewYear;
+        formViewMonth = viewMonth;
+        renderCalendars();
+      });
+
+      document.getElementById("formPrevMonthBtn").addEventListener("click", () => {
+        formViewMonth -= 1;
+        if (formViewMonth < 0) { formViewMonth = 11; formViewYear -= 1; }
+        viewYear = formViewYear;
+        viewMonth = formViewMonth;
+        renderCalendars();
+      });
+
+      document.getElementById("formNextMonthBtn").addEventListener("click", () => {
+        formViewMonth += 1;
+        if (formViewMonth > 11) { formViewMonth = 0; formViewYear += 1; }
+        viewYear = formViewYear;
+        viewMonth = formViewMonth;
+        renderCalendars();
       });
 
       document.querySelectorAll("[data-jump]").forEach((chip) => {
@@ -1084,7 +1173,9 @@
           const [jy, jm] = chip.getAttribute("data-jump").split("-").map(Number);
           viewYear = jy;
           viewMonth = jm - 1;
-          renderCalendar();
+          formViewYear = jy;
+          formViewMonth = jm - 1;
+          renderCalendars();
         });
       });
 
@@ -1094,9 +1185,11 @@
         if (parts.length === 3 && !parts.some(Number.isNaN)) {
           viewYear = parts[0];
           viewMonth = parts[1] - 1;
+          formViewYear = parts[0];
+          formViewMonth = parts[1] - 1;
         }
         updateDateValidation();
-        renderCalendar();
+        renderCalendars();
       });
 
       const svcChecks = Array.from(document.querySelectorAll(".svc-check"));
@@ -1106,6 +1199,7 @@
       const flatPropertyTypeSelect = document.getElementById("flatPropertyType");
       const flatFilmStyleSelect = document.getElementById("flatFilmStyle");
       const flatSqFtInput = document.getElementById("flatSqFt");
+      const flatCustomNotesInput = document.getElementById("flatCustomNotes");
       const subtotalVal = document.getElementById("subtotalVal");
       const discountVal = document.getElementById("discountVal");
       const totalVal = document.getElementById("totalVal");
@@ -1204,6 +1298,12 @@
         }
         calculateEstimate();
       });
+      flatCustomNotesInput.addEventListener("input", () => {
+        if (flatCustomNotesInput.value.trim().length > 0 && flatSvcCheck) {
+          flatSvcCheck.checked = true;
+        }
+        calculateEstimate();
+      });
 
       document.getElementById("bookingForm").addEventListener("submit", (e) => {
         e.preventDefault();
@@ -1211,6 +1311,7 @@
         const contact = document.getElementById("clientEmail").value.trim();
         const dateVal = dateInput.value;
         const details = document.getElementById("vehicleOrProject").value.trim();
+        const customFlatNotes = flatCustomNotesInput.value.trim();
         const tierKey = vehicleTierSelect.value;
         const tierText = vehicleTierSelect.options[vehicleTierSelect.selectedIndex].text;
         const filmText = autoFilmChoiceSelect.options[autoFilmChoiceSelect.selectedIndex].text;
@@ -1233,12 +1334,15 @@
 
         if (flatSvcCheck && flatSvcCheck.checked) {
           bodyLines.push(`Flat-Glass Property Type: ${propText}`);
+          if (customFlatNotes) {
+            bodyLines.push(`Custom Flat-Glass Notes: ${customFlatNotes}`);
+          }
         }
 
         bodyLines.push(
           `Services: ${est.selectedNames.length ? est.selectedNames.join(", ") : "None selected"}`,
           `Starting Estimate: $${est.total} (Subtotal $${est.subtotal}, 15% Bundle Discount -$${est.discount})`,
-          `Vehicle / Window Details: ${details || "None provided"}`,
+          `General Notes: ${details || "None provided"}`,
           "",
           "Note: Studio bay location in West Hill, Regina is shared upon confirmation."
         );
@@ -1259,7 +1363,7 @@
       });
 
       calculateEstimate();
-      renderCalendar();
+      renderCalendars();
     })();
   </script>
 </body>
