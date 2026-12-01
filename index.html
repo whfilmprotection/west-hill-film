@@ -72,10 +72,10 @@
 
     .mark-wrap {
       position: relative;
-      width: 44px;
-      height: 44px;
-      border-radius: 11px;
-      background: linear-gradient(145deg, #1b2538, #0b0f17);
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      background: #080a0f;
       border: 1px solid var(--accent);
       overflow: hidden;
       flex-shrink: 0;
@@ -94,7 +94,8 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
+      padding: 2px;
     }
 
     .brand-name { font-weight: 700; font-size: 1rem; }
@@ -135,7 +136,7 @@
       margin-top: 12px;
       padding-top: 12px;
       border-top: 1px solid var(--line);
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
       gap: 8px;
     }
 
@@ -182,7 +183,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: 0.14;
+      opacity: 0.1;
       pointer-events: none;
       z-index: 0;
     }
@@ -190,6 +191,29 @@
     .hero-content {
       position: relative;
       z-index: 1;
+    }
+
+    .hero-showcase {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .banner-frame {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: #0b0e14;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .banner-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
     }
 
     .pill {
@@ -263,7 +287,7 @@
       display: grid;
       grid-template-columns: 1fr;
       gap: 10px;
-      margin-top: 14px;
+      margin-top: 16px;
     }
 
     .page-tile {
@@ -451,6 +475,44 @@
     .notice.ok { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok-ink); }
     .notice.no { background: var(--no-bg); border-color: var(--no-line); color: var(--no-ink); }
 
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .gallery-slot {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      border-radius: 12px;
+      border: 1px dashed var(--line);
+      background: var(--card-elev);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 14px;
+      color: var(--sub);
+      font-size: 0.82rem;
+    }
+
+    .gallery-slot img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .gallery-slot strong {
+      color: var(--ink);
+      display: block;
+      margin-bottom: 3px;
+    }
+
     .field { margin-bottom: 12px; }
     label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 5px; }
 
@@ -555,13 +617,32 @@
       font-size: 0.82rem;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 10px;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-crest {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #080a0f;
+      object-fit: contain;
+      padding: 2px;
+      flex-shrink: 0;
     }
 
     @media (min-width: 760px) {
       .wrap { padding: 24px 20px 64px; }
-      .page-jump-grid { grid-template-columns: repeat(3, 1fr); }
-      .actions { flex-direction: row; }
+      .hero-showcase { grid-template-columns: 1.15fr 0.85fr; }
+      .page-jump-grid { grid-template-columns: repeat(4, 1fr); }
+      .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+      .actions { flex-direction: row; flex-wrap: wrap; }
       .btn { width: auto; }
       .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
       footer { flex-direction: row; justify-content: space-between; align-items: center; }
@@ -575,11 +656,11 @@
         <a class="brand" href="#home" aria-label="West Hill Film &amp; Protection Home">
           <div class="mark-wrap">
             <span class="mark-fallback" aria-hidden="true">WH</span>
-            <img class="mark-img" src="logo.png" alt="West Hill Film &amp; Protection Logo" onerror="this.style.display='none'" />
+            <img class="mark-img" src="crest.png" alt="West Hill Film &amp; Protection Crest" onerror="this.style.display='none'" />
           </div>
           <div>
             <div class="brand-name">West Hill Film &amp; Protection</div>
-            <div class="brand-meta">West Hill, Regina, SK &bull; Appointment Only</div>
+            <div class="brand-meta">West Hill, Regina, SK &bull; <a href="tel:3069816252">306-981-6252</a></div>
           </div>
         </a>
 
@@ -610,6 +691,10 @@
           <span>Availability</span>
           <span class="drawer-sub">Open dates</span>
         </a>
+        <a class="drawer-link" href="#gallery">
+          <span>Recent Work</span>
+          <span class="drawer-sub">Job photos</span>
+        </a>
         <a class="drawer-link" href="#booking">
           <span>Estimator &amp; Booking</span>
           <span class="drawer-sub">Quote &amp; email</span>
@@ -618,19 +703,31 @@
     </header>
 
     <section class="panel">
-      <img class="hero-bg-logo" src="logo.png" alt="" aria-hidden="true" onerror="this.style.display='none'" />
+      <img class="hero-bg-logo" src="banner.jpg" alt="" aria-hidden="true" onerror="this.style.display='none'" />
       <div class="hero-content">
-        <span class="pill">West Hill, Regina &bull; By Appointment Only</span>
-        <h1>Precision Film &amp; Protection for Vehicles &amp; Windows</h1>
-        <p class="lead">
-          Sole proprietorship operated by Austin Strauss in West Hill, Regina, SK. Clean, appointment-based installations for
-          rear-window automotive tint, windshield sun strips (brows), Saskatchewan highway windshield PPF, and residential or
-          commercial flat glass in custom shades, privacy finishes, and decorative patterns. Exact studio bay location is shared
-          once an appointment is confirmed.
-        </p>
-        <div class="actions">
-          <a class="btn btn-main" href="#booking">Build an Estimate &amp; Request Date</a>
-          <a class="btn btn-ghost" href="#services">Explore Services &amp; Film Options</a>
+        <div class="hero-showcase">
+          <div>
+            <span class="pill">West Hill, Regina &bull; By Appointment Only</span>
+            <h1>Precision Film &amp; Protection for Vehicles &amp; Windows</h1>
+            <p class="lead">
+              Sole proprietorship operated by Austin Strauss in West Hill, Regina, SK. Clean, appointment-based installations for
+              rear-window automotive tint, windshield sun strips (brows), Saskatchewan highway windshield PPF, and residential or
+              commercial flat glass in custom shades, privacy finishes, and decorative patterns. Exact studio bay location is shared
+              once an appointment is confirmed.
+            </p>
+            <div class="actions">
+              <a class="btn btn-main" href="#booking">Build an Estimate &amp; Request Date</a>
+              <a class="btn btn-ghost" href="tel:3069816252">Call / Text 306-981-6252</a>
+            </div>
+          </div>
+
+          <div class="banner-frame" id="heroBannerFrame">
+            <img
+              src="banner.jpg"
+              alt="West Hill Film &amp; Protection — Automotive, Commercial, Residential"
+              onerror="document.getElementById('heroBannerFrame').style.display='none'"
+            />
+          </div>
         </div>
 
         <div class="page-jump-grid" aria-label="Quick section cards">
@@ -639,21 +736,28 @@
               <span>1. Services &amp; Films</span>
               <span class="page-tile-arrow">&darr;</span>
             </div>
-            <div class="page-tile-desc">Rear tint tiers, carbon vs. ceramic, windshield PPF, flat-glass rates &amp; custom designs.</div>
+            <div class="page-tile-desc">Rear tint tiers, carbon vs. ceramic, windshield PPF &amp; flat-glass rates.</div>
           </a>
           <a class="page-tile" href="#availability">
             <div class="page-tile-top">
               <span>2. Open Calendar</span>
               <span class="page-tile-arrow">&darr;</span>
             </div>
-            <div class="page-tile-desc">Check available booking days with holidays marked booked and pick your date.</div>
+            <div class="page-tile-desc">Check available booking days with holidays marked booked.</div>
+          </a>
+          <a class="page-tile" href="#gallery">
+            <div class="page-tile-top">
+              <span>3. Recent Work</span>
+              <span class="page-tile-arrow">&darr;</span>
+            </div>
+            <div class="page-tile-desc">Automotive, commercial &amp; residential installation showcase.</div>
           </a>
           <a class="page-tile" href="#booking">
             <div class="page-tile-top">
-              <span>3. Live Estimator</span>
+              <span>4. Live Estimator</span>
               <span class="page-tile-arrow">&darr;</span>
             </div>
-            <div class="page-tile-desc">Calculate rounded estimates with 15% bundle savings and send via email.</div>
+            <div class="page-tile-desc">Calculate rounded estimates with 15% bundle savings.</div>
           </a>
         </div>
       </div>
@@ -741,6 +845,30 @@
         </div>
       </section>
     </div>
+
+    <section class="panel" id="gallery">
+      <h2>Recent Jobs &amp; Installations</h2>
+      <p class="lead">
+        Photos of recent rear-window tint, windshield PPF, and residential/commercial film projects in Regina.
+      </p>
+      <div class="gallery-grid">
+        <div class="gallery-slot">
+          <strong>Automotive Rear Tint</strong>
+          <span>Upload <code>job1.jpg</code> to your repo to display here</span>
+          <img src="job1.jpg" alt="Automotive rear window tint installation" onerror="this.style.display='none'" />
+        </div>
+        <div class="gallery-slot">
+          <strong>Windshield PPF &amp; Sun Strip</strong>
+          <span>Upload <code>job2.jpg</code> to your repo to display here</span>
+          <img src="job2.jpg" alt="Windshield PPF and sun strip installation" onerror="this.style.display='none'" />
+        </div>
+        <div class="gallery-slot">
+          <strong>Residential &amp; Commercial Glass</strong>
+          <span>Upload <code>job3.jpg</code> to your repo to display here</span>
+          <img src="job3.jpg" alt="Residential and commercial window film installation" onerror="this.style.display='none'" />
+        </div>
+      </div>
+    </section>
 
     <section class="panel" id="booking">
       <h2>Service Estimator &amp; Booking Request</h2>
@@ -857,8 +985,16 @@
     </section>
 
     <footer>
-      <div><strong>West Hill Film &amp; Protection</strong> &bull; Sole Proprietorship (Austin Strauss) &bull; West Hill, Regina, SK</div>
-      <div>Exact studio bay location provided upon booking confirmation &bull; <a href="mailto:whfilmprotection@gmail.com">whfilmprotection@gmail.com</a></div>
+      <div class="footer-brand">
+        <img class="footer-crest" src="crest.png" alt="West Hill Film &amp; Protection Crest" onerror="this.style.display='none'" />
+        <div>
+          <div><strong>West Hill Film &amp; Protection</strong> &bull; Sole Proprietorship (Austin Strauss) &bull; West Hill, Regina, SK</div>
+          <div>Exact studio bay location provided upon booking confirmation</div>
+        </div>
+      </div>
+      <div>
+        <a href="tel:3069816252">306-981-6252</a> &bull; <a href="mailto:whfilmprotection@gmail.com">whfilmprotection@gmail.com</a>
+      </div>
     </footer>
   </div>
 
