@@ -14,12 +14,6 @@
       --sub: #98a6bd;
       --accent: #38bdf8;
       --accent-soft: rgba(56, 189, 248, 0.14);
-      --ok-bg: rgba(16, 185, 129, 0.14);
-      --ok-line: rgba(52, 211, 153, 0.45);
-      --ok-ink: #6ee7b7;
-      --no-bg: rgba(239, 68, 68, 0.15);
-      --no-line: rgba(248, 113, 113, 0.45);
-      --no-ink: #fca5a5;
       --radius: 16px;
     }
 
@@ -380,101 +374,36 @@
       padding: 4px 10px;
     }
 
-    .cal-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin: 12px 0 10px;
-    }
-
-    .cal-month { font-weight: 700; font-size: 1rem; }
-
-    .arrow-btn {
-      width: 38px;
-      height: 36px;
-      border-radius: 9px;
-      border: 1px solid var(--line);
+    .avail-card {
       background: var(--card-elev);
-      color: var(--ink);
-      font-size: 1rem;
-      cursor: pointer;
-    }
-
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 12px;
-    }
-
-    .chip {
-      padding: 6px 10px;
-      border-radius: 999px;
       border: 1px solid var(--line);
-      background: var(--card-elev);
-      color: var(--ink);
-      font-size: 0.78rem;
-      cursor: pointer;
-    }
-
-    .chip.on {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    .legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 14px;
-      font-size: 0.78rem;
-      color: var(--sub);
-      margin-bottom: 10px;
-    }
-
-    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
-    .sq { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
-    .sq-no { background: var(--no-bg); border: 1px solid var(--no-line); }
-    .sq-ok { background: var(--ok-bg); border: 1px solid var(--ok-line); }
-    .sq-sel { background: var(--accent-soft); border: 1px solid var(--accent); }
-
-    .grid {
+      border-radius: 14px;
+      padding: 14px;
       display: grid;
-      grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 5px;
+      gap: 10px;
     }
 
-    .dow {
-      text-align: center;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--sub);
-      padding: 4px 0;
-    }
-
-    .day {
-      min-height: 48px;
-      border-radius: 8px;
+    .avail-item {
+      background: var(--card);
       border: 1px solid var(--line);
-      background: var(--card-elev);
-      color: var(--ink);
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 3px 1px;
-      font-size: 0.84rem;
+      border-radius: 12px;
+      padding: 12px 14px;
     }
 
-    .day.blank { background: transparent; border-color: transparent; cursor: default; }
-    .day.no { background: var(--no-bg); border-color: var(--no-line); color: var(--no-ink); }
-    .day.no .day-num { text-decoration: line-through; text-decoration-thickness: 1.5px; }
-    .day.ok { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok-ink); }
-    .day.sel { outline: 2px solid var(--accent); color: #fff; }
-    .day-sub { font-size: 0.62rem; margin-top: 1px; }
+    .avail-label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--sub);
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .avail-val {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
 
     .notice {
       margin-top: 12px;
@@ -483,10 +412,14 @@
       font-size: 0.85rem;
       border: 1px solid var(--line);
       background: var(--card-elev);
+      color: var(--sub);
     }
 
-    .notice.ok { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok-ink); }
-    .notice.no { background: var(--no-bg); border-color: var(--no-line); color: var(--no-ink); }
+    .notice.no {
+      background: rgba(239, 68, 68, 0.15);
+      border-color: rgba(248, 113, 113, 0.45);
+      color: #fca5a5;
+    }
 
     .field { margin-bottom: 12px; }
     .field:last-child { margin-bottom: 0; }
@@ -537,6 +470,7 @@
     }
 
     .panel > form > .two-col input,
+    .panel > form > .field input,
     .panel > form > .field textarea {
       background: var(--card-elev);
     }
@@ -686,7 +620,7 @@
         </a>
         <a class="drawer-link" href="#availability">
           <span>Availability</span>
-          <span class="drawer-sub">Pick open date</span>
+          <span class="drawer-sub">Contact for dates</span>
         </a>
         <a class="drawer-link" href="#booking">
           <span>Estimator &amp; Booking</span>
@@ -709,7 +643,7 @@
               once an appointment is confirmed.
             </p>
             <div class="actions">
-              <a class="btn btn-main" href="#availability">Select Open Date &amp; Build Estimate</a>
+              <a class="btn btn-main" href="#booking">Build an Estimate &amp; Request Booking</a>
               <a class="btn btn-ghost" href="tel:3069816252">Call / Text 306-981-6252</a>
             </div>
           </div>
@@ -733,10 +667,10 @@
           </a>
           <a class="page-tile" href="#availability">
             <div class="page-tile-top">
-              <span>2. Booking Availability</span>
+              <span>2. Availability</span>
               <span class="page-tile-arrow">&darr;</span>
             </div>
-            <div class="page-tile-desc">Start here: pick an open green booking date before completing your estimate.</div>
+            <div class="page-tile-desc">By appointment only — call, text, or email for current open dates.</div>
           </a>
           <a class="page-tile" href="#booking">
             <div class="page-tile-top">
@@ -831,31 +765,32 @@
       </section>
 
       <section class="panel" id="availability">
-        <h2>Booking Availability</h2>
-        <p class="lead">Step 1: Select an open green date below for your booking request, then build your estimate in the section below. Booked and holiday dates are crossed out.</p>
+        <h2>Availability &amp; Scheduling</h2>
+        <p class="lead">
+          All vehicle and window installations are scheduled by appointment only. Contact Austin directly for current open dates and turnaround times.
+        </p>
 
-        <div class="cal-top">
-          <button type="button" class="arrow-btn" id="prevMonthBtn" aria-label="Previous month">&larr;</button>
-          <span class="cal-month" id="monthLabel">December 2026</span>
-          <button type="button" class="arrow-btn" id="nextMonthBtn" aria-label="Next month">&rarr;</button>
-        </div>
+        <div class="avail-card">
+          <div class="avail-item">
+            <div class="avail-label">Call or Text for Availability</div>
+            <div class="avail-val"><a href="tel:3069816252">306-981-6252</a></div>
+          </div>
 
-        <div class="chips">
-          <button type="button" class="chip" data-jump="2026-12">Dec 2026</button>
-          <button type="button" class="chip" data-jump="2027-01">Jan 2027</button>
-          <button type="button" class="chip" data-jump="2027-02">Feb 2027</button>
-        </div>
+          <div class="avail-item">
+            <div class="avail-label">Email Inquiries</div>
+            <div class="avail-val"><a href="mailto:whfilmprotection@gmail.com">whfilmprotection@gmail.com</a></div>
+          </div>
 
-        <div class="legend">
-          <span class="legend-item"><i class="sq sq-no"></i> Booked / Holiday</span>
-          <span class="legend-item"><i class="sq sq-ok"></i> Available</span>
-          <span class="legend-item"><i class="sq sq-sel"></i> Selected</span>
-        </div>
+          <div class="avail-item">
+            <div class="avail-label">Studio Location</div>
+            <div class="avail-val">West Hill, Regina, SK</div>
+            <div class="box-sub" style="margin:4px 0 0;">Exact studio bay address is shared once your appointment date is confirmed. On-site visits available for residential &amp; commercial flat-glass projects.</div>
+          </div>
 
-        <div class="grid" id="calendarGrid" role="grid" aria-label="Availability calendar"></div>
-
-        <div class="notice" id="calendarStatus">
-          Tap any green date on the calendar to select it for your booking request.
+          <div class="actions">
+            <a class="btn btn-main" href="tel:3069816252">Call / Text 306-981-6252</a>
+            <a class="btn btn-ghost" href="#booking">Build an Estimate Below</a>
+          </div>
         </div>
       </section>
     </div>
@@ -863,8 +798,8 @@
     <section class="panel" id="booking">
       <h2>Service Estimator &amp; Booking Request</h2>
       <p class="lead">
-        Step 2: Enter your contact info, choose your automotive and/or flat-glass services below, and make sure you selected an open date on the calendar above.
-        Tapping compose opens a pre-filled email to <strong>whfilmprotection@gmail.com</strong>.
+        Enter your contact info and select your automotive and/or flat-glass services below.
+        Tapping compose opens a pre-filled email to <strong>whfilmprotection@gmail.com</strong> so we can confirm pricing and schedule your date.
       </p>
 
       <form id="bookingForm">
@@ -892,9 +827,9 @@
               <label for="vehicleTier">Vehicle Type</label>
               <select id="vehicleTier" name="vehicleTier">
                 <option value="" selected>Select...</option>
-                <option value="truck">Pickup Truck (Flat Rear Glass &bull; Tint from $220)</option>
-                <option value="suv">SUV / Crossover / Hatchback (Tint from $250)</option>
-                <option value="sedan">Sedan / Coupe (Sloped Rear Glass &bull; Tint from $280)</option>
+                <option value="truck">Pickup Truck (Flat Rear Glass)</option>
+                <option value="suv">SUV / Crossover / Hatchback</option>
+                <option value="sedan">Sedan / Coupe (Sloped Rear Glass)</option>
               </select>
             </div>
 
@@ -914,6 +849,11 @@
                   <span class="svc-price" id="pricePpfLabel">From $320</span>
                 </div>
               </div>
+            </div>
+
+            <div class="field">
+              <label for="autoCustomNotes">Automotive Description / Comments</label>
+              <textarea id="autoCustomNotes" name="autoCustomNotes" rows="2" placeholder="Year, make, model, preferred tint shade (5%, 20%, 35%, or 50%), or specific vehicle notes..."></textarea>
             </div>
           </div>
 
@@ -956,27 +896,25 @@
             </div>
 
             <div class="field">
-              <label for="flatCustomNotes">Custom Flat-Glass Description / Comments</label>
+              <label for="flatCustomNotes">Flat-Glass Description / Comments</label>
               <textarea id="flatCustomNotes" name="flatCustomNotes" rows="2" placeholder="Describe custom shapes, borders, frosted stripes, logos/patterns, number of panes, or window locations..."></textarea>
             </div>
           </div>
         </div>
 
         <div class="field" style="margin-bottom:12px;">
-          <label for="vehicleOrProject">General Vehicle or Project Notes</label>
-          <textarea id="vehicleOrProject" name="vehicleOrProject" rows="3" placeholder="Example: 2024 F-150 rear tint (20%) + windshield brow (5%, 20%, 35%, or 50%), or extra notes for your appointment..."></textarea>
+          <label for="vehicleOrProject">General Notes &amp; Preferred Availability</label>
+          <textarea id="vehicleOrProject" name="vehicleOrProject" rows="3" placeholder="Let us know preferred days/times that work best for you or any extra questions..."></textarea>
         </div>
 
         <div class="totals" aria-live="polite">
           <div class="t-row"><span>Estimated Subtotal</span><span id="subtotalVal">$0</span></div>
           <div class="t-row"><span>Bundle Discount (15% on 2+ items)</span><span id="discountVal">-$0</span></div>
           <div class="t-grand"><span>Starting Estimate</span><span id="totalVal">$0</span></div>
-          <div class="scale-note">Estimate scales cleanly to the nearest $5 ($125 flat-glass minimum when area is entered; Commercial +15%). Exact quote confirmed after reviewing vehicle or glass specs.</div>
+          <div class="scale-note">Estimate scales cleanly to the nearest $5 ($125 flat-glass minimum when area is entered; Commercial +15%). Exact quote and appointment date confirmed by email or text.</div>
         </div>
 
-        <div class="notice" id="dateValidationBox">
-          Tap an available green date on the Booking Availability calendar above.
-        </div>
+        <div class="notice" id="formValidationBox" style="display:none;"></div>
 
         <div class="actions" style="margin-top:12px;">
           <button type="submit" class="btn btn-main">Compose Booking Email to whfilmprotection@gmail.com</button>
@@ -1024,20 +962,6 @@
         if (e.key === "Escape") setMenuOpen(false);
       });
 
-      // Background availability rotation (4 unavailable days followed by 5 open days, anchored to 2026-12-01)
-      const CYCLE_ANCHOR_UTC = Date.UTC(2026, 11, 1);
-      const MS_PER_DAY = 86400000;
-
-      let viewYear = 2026;
-      let viewMonth = 11;
-      let selectedDateStr = "";
-
-      const monthNames = [
-        "January", "February", "March", "April", "May", "June",
-        "July", "August", "September", "October", "November", "December"
-      ];
-      const dows = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-
       // Standard pricing by vehicle type
       const VEHICLE_BASE_PRICING = {
         default: { tint: 220, brow: 85, ppf: 320 },
@@ -1048,205 +972,18 @@
 
       const FLAT_MIN_CHARGE = 125;
 
-      function pad(n) { return String(n).padStart(2, "0"); }
-      function formatDateStr(y, m, d) { return `${y}-${pad(m + 1)}-${pad(d)}`; }
       function roundNice(val) { return Math.round(val / 5) * 5; }
-
-      // Anonymous/Meeus-Jones-Butcher Gregorian Easter Sunday calculation
-      function getEasterSundayUTC(year) {
-        const a = year % 19;
-        const b = Math.floor(year / 100);
-        const c = year % 100;
-        const d = Math.floor(b / 4);
-        const e = b % 4;
-        const f = Math.floor((b + 8) / 25);
-        const g = Math.floor((b - f + 1) / 3);
-        const h = (19 * a + b - d - g + 15) % 30;
-        const i = Math.floor(c / 4);
-        const k = c % 4;
-        const l = (32 + 2 * e + 2 * i - h - k) % 7;
-        const m = Math.floor((a + 11 * h + 22 * l) / 451);
-        const month = Math.floor((h + l - 7 * m + 114) / 31) - 1;
-        const day = ((h + l - 7 * m + 114) % 31) + 1;
-        return Date.UTC(year, month, day);
-      }
-
-      function getNthWeekdayOfMonthUTC(year, month, weekday, n) {
-        const firstDow = new Date(Date.UTC(year, month, 1)).getUTCDay();
-        const offset = (weekday - firstDow + 7) % 7;
-        const day = 1 + offset + (n - 1) * 7;
-        return Date.UTC(year, month, day);
-      }
-
-      function getLastWeekdayOfMonthUTC(year, month, weekday) {
-        const lastDay = new Date(Date.UTC(year, month + 1, 0));
-        const lastDow = lastDay.getUTCDay();
-        const diff = (lastDow - weekday + 7) % 7;
-        return Date.UTC(year, month, lastDay.getUTCDate() - diff);
-      }
-
-      function getHolidayName(y, m, d) {
-        const target = Date.UTC(y, m, d);
-        const fixedMap = {
-          "01-01": "New Year's Day",
-          "07-01": "Canada Day",
-          "09-30": "National Day for Truth and Reconciliation",
-          "11-11": "Remembrance Day",
-          "12-25": "Christmas Day",
-          "12-26": "Boxing Day"
-        };
-        const mmdd = `${pad(m + 1)}-${pad(d)}`;
-        if (fixedMap[mmdd]) return fixedMap[mmdd];
-
-        const easter = getEasterSundayUTC(y);
-        const goodFriday = easter - 2 * MS_PER_DAY;
-        if (target === goodFriday) return "Good Friday";
-        if (target === easter) return "Easter Sunday";
-
-        const familyDay = getNthWeekdayOfMonthUTC(y, 1, 1, 3);
-        if (target === familyDay) return "Family Day";
-
-        const victoriaDay = getLastWeekdayOfMonthUTC(y, 4, 1) - 7 * MS_PER_DAY;
-        if (target === victoriaDay) return "Victoria Day";
-
-        const civicHoliday = getNthWeekdayOfMonthUTC(y, 7, 1, 1);
-        if (target === civicHoliday) return "Saskatchewan Day";
-
-        const labourDay = getNthWeekdayOfMonthUTC(y, 8, 1, 1);
-        if (target === labourDay) return "Labour Day";
-
-        const thanksgiving = getNthWeekdayOfMonthUTC(y, 9, 1, 2);
-        if (target === thanksgiving) return "Thanksgiving";
-
-        return null;
-      }
-
-      function isDateUnavailable(y, m, d) {
-        if (getHolidayName(y, m, d)) return true;
-        const diffDays = Math.floor((Date.UTC(y, m, d) - CYCLE_ANCHOR_UTC) / MS_PER_DAY);
-        const mod = ((diffDays % 9) + 9) % 9;
-        return mod >= 0 && mod <= 3;
-      }
-
-      const calendarGrid = document.getElementById("calendarGrid");
-      const monthLabel = document.getElementById("monthLabel");
-      const calendarStatus = document.getElementById("calendarStatus");
-      const dateValidationBox = document.getElementById("dateValidationBox");
-
-      function updateDateStatus(dateStr, y, m, day) {
-        if (!dateStr) {
-          dateValidationBox.className = "notice";
-          dateValidationBox.textContent = "Tap an available green date on the Booking Availability calendar above.";
-          return;
-        }
-        const holiday = getHolidayName(y, m, day);
-        const unavailable = isDateUnavailable(y, m, day);
-
-        if (unavailable) {
-          const msg = holiday
-            ? `${dateStr} (${holiday}) is booked for the holiday. Please choose a green available date.`
-            : `${dateStr} is booked / unavailable. Please choose one of the green available dates.`;
-          dateValidationBox.className = "notice no";
-          dateValidationBox.textContent = msg;
-          calendarStatus.className = "notice no";
-          calendarStatus.textContent = msg;
-        } else {
-          const msg = `Selected ${dateStr} — available for appointment requests.`;
-          dateValidationBox.className = "notice ok";
-          dateValidationBox.textContent = msg;
-          calendarStatus.className = "notice ok";
-          calendarStatus.textContent = msg;
-        }
-      }
-
-      function renderCalendar() {
-        monthLabel.textContent = `${monthNames[viewMonth]} ${viewYear}`;
-        calendarGrid.innerHTML = "";
-
-        dows.forEach((d) => {
-          const el = document.createElement("div");
-          el.className = "dow";
-          el.textContent = d;
-          calendarGrid.appendChild(el);
-        });
-
-        const firstDayOfWeek = new Date(viewYear, viewMonth, 1).getDay();
-        const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
-
-        for (let i = 0; i < firstDayOfWeek; i++) {
-          const empty = document.createElement("div");
-          empty.className = "day blank";
-          empty.setAttribute("aria-hidden", "true");
-          calendarGrid.appendChild(empty);
-        }
-
-        for (let day = 1; day <= daysInMonth; day++) {
-          const dateStr = formatDateStr(viewYear, viewMonth, day);
-          const holiday = getHolidayName(viewYear, viewMonth, day);
-          const unavailable = isDateUnavailable(viewYear, viewMonth, day);
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = `day ${unavailable ? "no" : "ok"}${selectedDateStr === dateStr ? " sel" : ""}`;
-          btn.setAttribute("aria-label", `${dateStr}${holiday ? `, ${holiday}` : ""}, ${unavailable ? "Booked / Holiday" : "Available"}`);
-
-          const numSpan = document.createElement("span");
-          numSpan.className = "day-num";
-          numSpan.textContent = day;
-          btn.appendChild(numSpan);
-
-          const tagSpan = document.createElement("span");
-          tagSpan.className = "day-sub";
-          tagSpan.textContent = holiday ? "Holiday" : (unavailable ? "Booked" : "Open");
-          btn.appendChild(tagSpan);
-
-          btn.addEventListener("click", () => {
-            if (!unavailable) {
-              selectedDateStr = dateStr;
-            } else if (selectedDateStr === dateStr) {
-              selectedDateStr = "";
-            }
-            updateDateStatus(dateStr, viewYear, viewMonth, day);
-            renderCalendar();
-          });
-
-          calendarGrid.appendChild(btn);
-        }
-
-        document.querySelectorAll("[data-jump]").forEach((chip) => {
-          const [jy, jm] = chip.getAttribute("data-jump").split("-").map(Number);
-          chip.classList.toggle("on", jy === viewYear && jm - 1 === viewMonth);
-        });
-      }
-
-      document.getElementById("prevMonthBtn").addEventListener("click", () => {
-        viewMonth -= 1;
-        if (viewMonth < 0) { viewMonth = 11; viewYear -= 1; }
-        renderCalendar();
-      });
-
-      document.getElementById("nextMonthBtn").addEventListener("click", () => {
-        viewMonth += 1;
-        if (viewMonth > 11) { viewMonth = 0; viewYear += 1; }
-        renderCalendar();
-      });
-
-      document.querySelectorAll("[data-jump]").forEach((chip) => {
-        chip.addEventListener("click", () => {
-          const [jy, jm] = chip.getAttribute("data-jump").split("-").map(Number);
-          viewYear = jy;
-          viewMonth = jm - 1;
-          renderCalendar();
-        });
-      });
 
       const svcChecks = Array.from(document.querySelectorAll(".svc-check"));
       const autoSvcChecks = Array.from(document.querySelectorAll(".auto-svc-check"));
       const flatSvcCheck = document.getElementById("flatSvcCheck");
       const vehicleTierSelect = document.getElementById("vehicleTier");
+      const autoCustomNotesInput = document.getElementById("autoCustomNotes");
       const flatPropertyTypeSelect = document.getElementById("flatPropertyType");
       const flatFilmStyleSelect = document.getElementById("flatFilmStyle");
       const flatSqFtInput = document.getElementById("flatSqFt");
       const flatCustomNotesInput = document.getElementById("flatCustomNotes");
+      const formValidationBox = document.getElementById("formValidationBox");
       const subtotalVal = document.getElementById("subtotalVal");
       const discountVal = document.getElementById("discountVal");
       const totalVal = document.getElementById("totalVal");
@@ -1307,20 +1044,29 @@
       }
 
       svcChecks.forEach((cb) => {
-        cb.addEventListener("change", calculateEstimate);
+        cb.addEventListener("change", () => {
+          formValidationBox.style.display = "none";
+          calculateEstimate();
+        });
       });
 
-      vehicleTierSelect.addEventListener("change", calculateEstimate);
+      vehicleTierSelect.addEventListener("change", () => {
+        formValidationBox.style.display = "none";
+        calculateEstimate();
+      });
+
       flatPropertyTypeSelect.addEventListener("change", () => {
         const sqft = Math.max(0, Number(flatSqFtInput.value) || 0);
         if (sqft > 0 && flatSvcCheck) flatSvcCheck.checked = true;
         calculateEstimate();
       });
+
       flatFilmStyleSelect.addEventListener("change", () => {
         const sqft = Math.max(0, Number(flatSqFtInput.value) || 0);
         if (sqft > 0 && flatSvcCheck) flatSvcCheck.checked = true;
         calculateEstimate();
       });
+
       flatSqFtInput.addEventListener("input", () => {
         const sqft = Math.max(0, Number(flatSqFtInput.value) || 0);
         if (sqft > 0 && flatSvcCheck) {
@@ -1328,6 +1074,7 @@
         }
         calculateEstimate();
       });
+
       flatCustomNotesInput.addEventListener("input", () => {
         if (flatCustomNotesInput.value.trim().length > 0 && flatSvcCheck) {
           flatSvcCheck.checked = true;
@@ -1342,57 +1089,46 @@
         const tierKey = vehicleTierSelect.value;
 
         if (anyAutoChecked && !tierKey) {
-          dateValidationBox.className = "notice no";
-          dateValidationBox.textContent = "Please select a Vehicle Type in the Automotive Services box first.";
+          formValidationBox.style.display = "block";
+          formValidationBox.className = "notice no";
+          formValidationBox.textContent = "Please select a Vehicle Type in the Automotive Services box first.";
           vehicleTierSelect.focus();
           return;
         }
 
-        if (!selectedDateStr) {
-          dateValidationBox.className = "notice no";
-          dateValidationBox.textContent = "Please pick an available green date from the Booking Availability calendar above first.";
-          document.getElementById("availability").scrollIntoView({ behavior: "smooth" });
-          return;
-        }
-
-        const parts = selectedDateStr.split("-").map(Number);
-        if (parts.length === 3 && isDateUnavailable(parts[0], parts[1] - 1, parts[2])) {
-          updateDateStatus(selectedDateStr, parts[0], parts[1] - 1, parts[2]);
-          return;
-        }
+        formValidationBox.style.display = "none";
 
         const name = document.getElementById("clientName").value.trim();
         const contact = document.getElementById("clientEmail").value.trim();
-        const details = document.getElementById("vehicleOrProject").value.trim();
+        const generalNotes = document.getElementById("vehicleOrProject").value.trim();
+        const customAutoNotes = autoCustomNotesInput.value.trim();
         const customFlatNotes = flatCustomNotesInput.value.trim();
         const tierText = vehicleTierSelect.options[vehicleTierSelect.selectedIndex].text;
         const propText = flatPropertyTypeSelect.options[flatPropertyTypeSelect.selectedIndex].text;
         const est = calculateEstimate();
 
-        const subject = encodeURIComponent(`Booking Request: ${name || "Client"} (${selectedDateStr})`);
+        const subject = encodeURIComponent(`Booking & Estimate Request: ${name || "Client"}`);
         const bodyLines = [
-          "West Hill Film & Protection - Booking Request",
-          "--------------------------------------------",
+          "West Hill Film & Protection - Booking & Estimate Request",
+          "--------------------------------------------------------",
           `Name: ${name}`,
-          `Contact: ${contact}`,
-          `Selected Calendar Date: ${selectedDateStr}`
+          `Contact: ${contact}`
         ];
 
-        if (anyAutoChecked || tierKey) {
-          bodyLines.push(`Vehicle Type: ${tierText}`);
+        if (anyAutoChecked || tierKey || customAutoNotes) {
+          if (tierKey) bodyLines.push(`Vehicle Type: ${tierText}`);
+          if (customAutoNotes) bodyLines.push(`Automotive Notes: ${customAutoNotes}`);
         }
 
-        if (flatSvcCheck && flatSvcCheck.checked) {
+        if ((flatSvcCheck && flatSvcCheck.checked) || customFlatNotes) {
           bodyLines.push(`Flat-Glass Property Type: ${propText}`);
-          if (customFlatNotes) {
-            bodyLines.push(`Custom Flat-Glass Notes: ${customFlatNotes}`);
-          }
+          if (customFlatNotes) bodyLines.push(`Flat-Glass Notes: ${customFlatNotes}`);
         }
 
         bodyLines.push(
           `Services: ${est.selectedNames.length ? est.selectedNames.join(", ") : "None selected"}`,
           `Starting Estimate: $${est.total} (Subtotal $${est.subtotal}, 15% Bundle Discount -$${est.discount})`,
-          `General Notes: ${details || "None provided"}`,
+          `General Notes & Preferred Availability: ${generalNotes || "None provided"}`,
           "",
           "Note: Studio bay location in West Hill, Regina is shared upon confirmation."
         );
@@ -1413,7 +1149,6 @@
       });
 
       calculateEstimate();
-      renderCalendar();
     })();
   </script>
 </body>
