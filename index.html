@@ -677,7 +677,7 @@
               <span>3. Live Estimator</span>
               <span class="page-tile-arrow">&darr;</span>
             </div>
-            <div class="page-tile-desc">Calculate rounded estimates with 15% bundle savings and send via email.</div>
+            <div class="page-tile-desc">Calculate rounded estimates with 10% bundle savings and send via email.</div>
           </a>
         </div>
       </div>
@@ -687,7 +687,7 @@
       <section class="panel" id="services">
         <h2>Services, Film Options &amp; Pricing</h2>
         <p class="lead">
-          Automotive and flat-glass offerings are separated below. Multi-service bundles automatically take 15% off.
+          Automotive and flat-glass offerings are separated below. Multi-service bundles automatically take 10% off.
         </p>
 
         <!-- SEPARATE BOX 1: AUTOMOTIVE SERVICES -->
@@ -902,7 +902,7 @@
 
         <div class="totals" aria-live="polite">
           <div class="t-row"><span>Estimated Subtotal</span><span id="subtotalVal">$0</span></div>
-          <div class="t-row"><span>Bundle Discount (15% on 2+ items)</span><span id="discountVal">-$0</span></div>
+          <div class="t-row"><span>Bundle Discount (10% on 2+ items)</span><span id="discountVal">-$0</span></div>
           <div class="t-grand"><span>Estimate</span><span id="totalVal">$0</span></div>
           <div class="scale-note">Estimate scales cleanly to the nearest $5 ($125 flat-glass minimum when area is entered; Commercial +15%). Exact quote and appointment date confirmed by email or text.</div>
         </div>
@@ -985,7 +985,6 @@
       const priceTintLabel = document.getElementById("priceTintLabel");
       const priceBrowLabel = document.getElementById("priceBrowLabel");
       const pricePpfLabel = document.getElementById("pricePpfLabel");
-      const priceFlatLabel = document.getElementById("priceFlatLabel");
 
       let activeMode = ""; // "auto" or "flat"
 
@@ -1019,7 +1018,6 @@
         priceTintLabel.textContent = `$${rates.tint}`;
         priceBrowLabel.textContent = `$${rates.brow}`;
         pricePpfLabel.textContent = `$${rates.ppf}`;
-        priceFlatLabel.textContent = `$${effectiveFlatRate} / sq ft`;
 
         let selectedCount = 0;
         let subtotal = 0;
@@ -1050,7 +1048,7 @@
           });
         }
 
-        const discount = (activeMode === "auto" && selectedCount >= 2) ? roundNice(subtotal * 0.15) : 0;
+        const discount = (activeMode === "auto" && selectedCount >= 2) ? roundNice(subtotal * 0.10) : 0;
         const total = subtotal - discount;
 
         subtotalVal.textContent = `$${subtotal}`;
@@ -1144,7 +1142,7 @@
 
         bodyLines.push(
           `Services: ${est.selectedNames.length ? est.selectedNames.join(", ") : "None selected"}`,
-          `Estimate: $${est.total} (Subtotal $${est.subtotal}, 15% Bundle Discount -$${est.discount})`,
+          `Estimate: $${est.total} (Subtotal $${est.subtotal}, 10% Bundle Discount -$${est.discount})`,
           `General Notes & Preferred Availability: ${generalNotes || "None provided"}`,
           "",
           "Note: Studio bay location in West Hill, Regina is shared upon confirmation."
