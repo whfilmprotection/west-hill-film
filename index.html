@@ -685,7 +685,7 @@
 
     <div class="two-col">
       <section class="panel" id="services">
-        <h2>Services, Film Options &amp; Starting Prices</h2>
+        <h2>Services, Film Options &amp; Pricing</h2>
         <p class="lead">
           Automotive and flat-glass offerings are separated below. Multi-service bundles automatically take 15% off.
         </p>
@@ -702,23 +702,23 @@
             <div class="svc-card">
               <div>
                 <div class="svc-title">Rear-Window Automotive Tint</div>
-                <div class="svc-desc">Starting rates: Trucks $220, SUVs $250, Sedans/Coupes $280 for curved rear glass &amp; tight decklids (no front side or full windshield tint).</div>
+                <div class="svc-desc">Rates: Trucks $220, SUVs $250, Sedans/Coupes $280 for curved rear glass &amp; tight decklids (no front side or full windshield tint).</div>
               </div>
-              <div class="svc-price">Starting at $220</div>
+              <div class="svc-price">$220</div>
             </div>
             <div class="svc-card">
               <div>
                 <div class="svc-title">Windshield Sun Strip / Brow</div>
                 <div class="svc-desc">Top-of-windshield visor band to cut low-angle prairie sun glare while keeping your main line of sight clear.</div>
               </div>
-              <div class="svc-price">Starting at $85</div>
+              <div class="svc-price">$85</div>
             </div>
             <div class="svc-card">
               <div>
                 <div class="svc-title">Exterior Windshield PPF</div>
                 <div class="svc-desc">Sacrificial outer impact layer built to take gravel, sand, and highway stone chips so factory glass stays intact. Scaled to windshield size and curvature.</div>
               </div>
-              <div class="svc-price">Starting at $320</div>
+              <div class="svc-price">$320</div>
             </div>
           </div>
         </div>
@@ -735,9 +735,9 @@
             <div class="svc-card">
               <div>
                 <div class="svc-title">Architectural &amp; Specialty Flat Glass</div>
-                <div class="svc-desc">Residential from $12 / sq ft, Commercial +15%. Ideal for entry sidelights, bathrooms, offices, storefronts, privacy, glare control, and custom cuts.</div>
+                <div class="svc-desc">Residential $12 / sq ft, Commercial +15%. Ideal for entry sidelights, bathrooms, offices, storefronts, privacy, glare control, and custom cuts.</div>
               </div>
-              <div class="svc-price">Starting at $12 / sq ft</div>
+              <div class="svc-price">$12 / sq ft</div>
             </div>
           </div>
 
@@ -788,7 +788,7 @@
     <section class="panel" id="booking">
       <h2>Service Estimator &amp; Booking Request</h2>
       <p class="lead">
-        Enter your contact info and select your automotive and/or flat-glass services below.
+        Enter your contact info and choose either automotive or flat-glass options below.
         Tapping compose opens a pre-filled email to <strong>whfilmprotection@gmail.com</strong> so we can confirm pricing and schedule your date.
       </p>
 
@@ -828,15 +828,15 @@
               <div class="check-list">
                 <div class="check-item">
                   <label><input type="checkbox" class="svc-check auto-svc-check" data-service="tint" data-name="Rear-Window Automotive Tint" /> Rear-Window Automotive Tint</label>
-                  <span class="svc-price" id="priceTintLabel">From $220</span>
+                  <span class="svc-price" id="priceTintLabel">$220</span>
                 </div>
                 <div class="check-item">
                   <label><input type="checkbox" class="svc-check auto-svc-check" data-service="brow" data-name="Windshield Sun Strip / Brow" /> Windshield Sun Strip / Brow</label>
-                  <span class="svc-price" id="priceBrowLabel">From $85</span>
+                  <span class="svc-price" id="priceBrowLabel">$85</span>
                 </div>
                 <div class="check-item">
                   <label><input type="checkbox" class="svc-check auto-svc-check" data-service="ppf" data-name="Exterior Windshield PPF" /> Exterior Windshield PPF</label>
-                  <span class="svc-price" id="pricePpfLabel">From $320</span>
+                  <span class="svc-price" id="pricePpfLabel">$320</span>
                 </div>
               </div>
             </div>
@@ -856,15 +856,17 @@
             <p class="box-sub">For residential or commercial windows, sidelights, offices, and custom cuts.</p>
 
             <div class="field">
-              <div class="check-item">
-                <label><input type="checkbox" id="flatSvcCheck" class="svc-check" data-flat="true" data-name="Residential / Commercial Flat Glass" /> Include Flat-Glass Installation</label>
-                <span class="svc-price" id="priceFlatLabel">From $12 / sq ft</span>
-              </div>
+              <label for="flatServiceSelect">Flat-Glass Service</label>
+              <select id="flatServiceSelect" name="flatServiceSelect">
+                <option value="" selected>Select...</option>
+                <option value="architectural" data-name="Architectural &amp; Specialty Flat Glass">Architectural &amp; Specialty Flat Glass</option>
+              </select>
             </div>
 
             <div class="field">
               <label for="flatPropertyType">Property Type</label>
               <select id="flatPropertyType" name="flatPropertyType">
+                <option value="" selected>Select...</option>
                 <option value="residential">Residential (Base Rate)</option>
                 <option value="commercial">Commercial (+15% Rate)</option>
               </select>
@@ -873,10 +875,11 @@
             <div class="field">
               <label for="flatFilmStyle">Flat-Glass Film Style</label>
               <select id="flatFilmStyle" name="flatFilmStyle">
-                <option value="12" data-label="Decorative Frost / Privacy ($12+/sq ft)">Decorative Frost / Privacy — Starting at $12 / sq ft</option>
-                <option value="13" data-label="Solar Control / Custom Shade ($13+/sq ft)">Solar Control / Custom Shade — Starting at $13 / sq ft</option>
-                <option value="14" data-label="Silver / Dual-Reflective Film ($14+/sq ft)">Silver / Dual-Reflective Film — Starting at $14 / sq ft</option>
-                <option value="17" data-label="Custom Pattern / Specialty Design ($17+/sq ft)">Custom Pattern / Specialty Design — Starting at $17 / sq ft</option>
+                <option value="" selected>Select...</option>
+                <option value="12" data-label="Decorative Frost / Privacy ($12 / sq ft)">Decorative Frost / Privacy — $12 / sq ft</option>
+                <option value="13" data-label="Solar Control / Custom Shade ($13 / sq ft)">Solar Control / Custom Shade — $13 / sq ft</option>
+                <option value="14" data-label="Silver / Dual-Reflective Film ($14 / sq ft)">Silver / Dual-Reflective Film — $14 / sq ft</option>
+                <option value="17" data-label="Custom Pattern / Specialty Design ($17 / sq ft)">Custom Pattern / Specialty Design — $17 / sq ft</option>
               </select>
             </div>
 
@@ -900,7 +903,7 @@
         <div class="totals" aria-live="polite">
           <div class="t-row"><span>Estimated Subtotal</span><span id="subtotalVal">$0</span></div>
           <div class="t-row"><span>Bundle Discount (15% on 2+ items)</span><span id="discountVal">-$0</span></div>
-          <div class="t-grand"><span>Starting Estimate</span><span id="totalVal">$0</span></div>
+          <div class="t-grand"><span>Estimate</span><span id="totalVal">$0</span></div>
           <div class="scale-note">Estimate scales cleanly to the nearest $5 ($125 flat-glass minimum when area is entered; Commercial +15%). Exact quote and appointment date confirmed by email or text.</div>
         </div>
 
@@ -964,15 +967,16 @@
 
       function roundNice(val) { return Math.round(val / 5) * 5; }
 
-      const svcChecks = Array.from(document.querySelectorAll(".svc-check"));
       const autoSvcChecks = Array.from(document.querySelectorAll(".auto-svc-check"));
-      const flatSvcCheck = document.getElementById("flatSvcCheck");
       const vehicleTierSelect = document.getElementById("vehicleTier");
       const autoCustomNotesInput = document.getElementById("autoCustomNotes");
+
+      const flatServiceSelect = document.getElementById("flatServiceSelect");
       const flatPropertyTypeSelect = document.getElementById("flatPropertyType");
       const flatFilmStyleSelect = document.getElementById("flatFilmStyle");
       const flatSqFtInput = document.getElementById("flatSqFt");
       const flatCustomNotesInput = document.getElementById("flatCustomNotes");
+
       const formValidationBox = document.getElementById("formValidationBox");
       const subtotalVal = document.getElementById("subtotalVal");
       const discountVal = document.getElementById("discountVal");
@@ -983,10 +987,28 @@
       const pricePpfLabel = document.getElementById("pricePpfLabel");
       const priceFlatLabel = document.getElementById("priceFlatLabel");
 
+      let activeMode = ""; // "auto" or "flat"
+
+      function clearAutoSelection() {
+        autoSvcChecks.forEach((cb) => { cb.checked = false; });
+        vehicleTierSelect.value = "";
+      }
+
+      function clearFlatSelection() {
+        flatServiceSelect.value = "";
+        flatPropertyTypeSelect.value = "";
+        flatFilmStyleSelect.value = "";
+        flatSqFtInput.value = "0";
+      }
+
+      function hasFlatSelected() {
+        const sqft = Math.max(0, Number(flatSqFtInput.value) || 0);
+        return Boolean(flatServiceSelect.value || flatPropertyTypeSelect.value || flatFilmStyleSelect.value || sqft > 0);
+      }
+
       function calculateEstimate() {
         const tierKey = vehicleTierSelect.value;
         const rates = VEHICLE_BASE_PRICING[tierKey] || VEHICLE_BASE_PRICING.default;
-        const prefix = tierKey ? "$" : "From $";
 
         const propType = flatPropertyTypeSelect.value || "residential";
         const propMult = propType === "commercial" ? 1.15 : 1;
@@ -994,37 +1016,41 @@
         const effectiveFlatRate = Math.round(baseFlatRate * propMult * 10) / 10;
         const sqft = Math.max(0, Number(flatSqFtInput.value) || 0);
 
-        priceTintLabel.textContent = `${prefix}${rates.tint}`;
-        priceBrowLabel.textContent = `${prefix}${rates.brow}`;
-        pricePpfLabel.textContent = `${prefix}${rates.ppf}`;
-        priceFlatLabel.textContent = `From $${effectiveFlatRate} / sq ft`;
+        priceTintLabel.textContent = `$${rates.tint}`;
+        priceBrowLabel.textContent = `$${rates.brow}`;
+        pricePpfLabel.textContent = `$${rates.ppf}`;
+        priceFlatLabel.textContent = `$${effectiveFlatRate} / sq ft`;
 
         let selectedCount = 0;
         let subtotal = 0;
         const selectedNames = [];
 
-        svcChecks.forEach((cb) => {
-          if (!cb.checked) return;
-          selectedCount += 1;
-          const name = cb.dataset.name;
-          if (cb.dataset.flat === "true") {
+        if (activeMode === "flat") {
+          const flatActive = hasFlatSelected();
+          if (flatActive) {
+            const name = flatServiceSelect.options[flatServiceSelect.selectedIndex]?.dataset.name || "Residential / Commercial Flat Glass";
             const rawCost = effectiveFlatRate * sqft;
             const lineCost = sqft > 0 ? Math.max(FLAT_MIN_CHARGE, roundNice(rawCost)) : 0;
             const styleOption = flatFilmStyleSelect.options[flatFilmStyleSelect.selectedIndex];
-            const styleLabel = styleOption ? styleOption.dataset.label : `$${effectiveFlatRate}/sq ft`;
-            const propLabel = propType === "commercial" ? "Commercial" : "Residential";
-            subtotal += lineCost;
+            const styleLabel = styleOption && styleOption.value ? styleOption.dataset.label : `$${effectiveFlatRate}/sq ft`;
+            const propLabel = flatPropertyTypeSelect.value === "commercial" ? "Commercial" : (flatPropertyTypeSelect.value === "residential" ? "Residential" : "Property Type Pending");
+            subtotal = lineCost;
+            selectedCount = lineCost > 0 ? 1 : 0;
             const minNote = sqft > 0 && rawCost < FLAT_MIN_CHARGE ? " ($125 min applied)" : "";
             selectedNames.push(`${name} [${propLabel}] — ${styleLabel} (${sqft} sq ft = $${lineCost}${minNote})`);
-          } else {
+          }
+        } else {
+          autoSvcChecks.forEach((cb) => {
+            if (!cb.checked) return;
+            selectedCount += 1;
             const svcType = cb.dataset.service;
             const itemPrice = rates[svcType] || 0;
             subtotal += itemPrice;
-            selectedNames.push(`${name} (Est. $${itemPrice})`);
-          }
-        });
+            selectedNames.push(`${cb.dataset.name} ($${itemPrice})`);
+          });
+        }
 
-        const discount = selectedCount >= 2 ? roundNice(subtotal * 0.15) : 0;
+        const discount = (activeMode === "auto" && selectedCount >= 2) ? roundNice(subtotal * 0.15) : 0;
         const total = subtotal - discount;
 
         subtotalVal.textContent = `$${subtotal}`;
@@ -1033,44 +1059,45 @@
         return { selectedCount, subtotal, discount, total, selectedNames };
       }
 
-      svcChecks.forEach((cb) => {
+      autoSvcChecks.forEach((cb) => {
         cb.addEventListener("change", () => {
           formValidationBox.style.display = "none";
+          if (cb.checked) {
+            activeMode = "auto";
+            clearFlatSelection();
+          } else if (!autoSvcChecks.some((x) => x.checked) && !vehicleTierSelect.value) {
+            activeMode = "";
+          }
           calculateEstimate();
         });
       });
 
       vehicleTierSelect.addEventListener("change", () => {
         formValidationBox.style.display = "none";
-        calculateEstimate();
-      });
-
-      flatPropertyTypeSelect.addEventListener("change", () => {
-        const sqft = Math.max(0, Number(flatSqFtInput.value) || 0);
-        if (sqft > 0 && flatSvcCheck) flatSvcCheck.checked = true;
-        calculateEstimate();
-      });
-
-      flatFilmStyleSelect.addEventListener("change", () => {
-        const sqft = Math.max(0, Number(flatSqFtInput.value) || 0);
-        if (sqft > 0 && flatSvcCheck) flatSvcCheck.checked = true;
-        calculateEstimate();
-      });
-
-      flatSqFtInput.addEventListener("input", () => {
-        const sqft = Math.max(0, Number(flatSqFtInput.value) || 0);
-        if (sqft > 0 && flatSvcCheck) {
-          flatSvcCheck.checked = true;
+        if (vehicleTierSelect.value) {
+          activeMode = "auto";
+          clearFlatSelection();
+        } else if (!autoSvcChecks.some((x) => x.checked)) {
+          activeMode = "";
         }
         calculateEstimate();
       });
 
-      flatCustomNotesInput.addEventListener("input", () => {
-        if (flatCustomNotesInput.value.trim().length > 0 && flatSvcCheck) {
-          flatSvcCheck.checked = true;
+      function onFlatFieldChange() {
+        formValidationBox.style.display = "none";
+        if (hasFlatSelected()) {
+          activeMode = "flat";
+          clearAutoSelection();
+        } else if (activeMode === "flat") {
+          activeMode = "";
         }
         calculateEstimate();
-      });
+      }
+
+      flatServiceSelect.addEventListener("change", onFlatFieldChange);
+      flatPropertyTypeSelect.addEventListener("change", onFlatFieldChange);
+      flatFilmStyleSelect.addEventListener("change", onFlatFieldChange);
+      flatSqFtInput.addEventListener("input", onFlatFieldChange);
 
       document.getElementById("bookingForm").addEventListener("submit", (e) => {
         e.preventDefault();
@@ -1078,7 +1105,7 @@
         const anyAutoChecked = autoSvcChecks.some((cb) => cb.checked);
         const tierKey = vehicleTierSelect.value;
 
-        if (anyAutoChecked && !tierKey) {
+        if (activeMode === "auto" && anyAutoChecked && !tierKey) {
           formValidationBox.style.display = "block";
           formValidationBox.className = "notice no";
           formValidationBox.textContent = "Please select a Vehicle Type in the Automotive Services box first.";
@@ -1093,8 +1120,8 @@
         const generalNotes = document.getElementById("vehicleOrProject").value.trim();
         const customAutoNotes = autoCustomNotesInput.value.trim();
         const customFlatNotes = flatCustomNotesInput.value.trim();
-        const tierText = vehicleTierSelect.options[vehicleTierSelect.selectedIndex].text;
-        const propText = flatPropertyTypeSelect.options[flatPropertyTypeSelect.selectedIndex].text;
+        const tierText = tierKey ? vehicleTierSelect.options[vehicleTierSelect.selectedIndex].text : "";
+        const propText = flatPropertyTypeSelect.value ? flatPropertyTypeSelect.options[flatPropertyTypeSelect.selectedIndex].text : "";
         const est = calculateEstimate();
 
         const subject = encodeURIComponent(`Booking & Estimate Request: ${name || "Client"}`);
@@ -1105,19 +1132,19 @@
           `Contact: ${contact}`
         ];
 
-        if (anyAutoChecked || tierKey || customAutoNotes) {
-          if (tierKey) bodyLines.push(`Vehicle Type: ${tierText}`);
+        if (activeMode === "auto" || anyAutoChecked || tierKey || customAutoNotes) {
+          if (tierText) bodyLines.push(`Vehicle Type: ${tierText}`);
           if (customAutoNotes) bodyLines.push(`Automotive Notes: ${customAutoNotes}`);
         }
 
-        if ((flatSvcCheck && flatSvcCheck.checked) || customFlatNotes) {
-          bodyLines.push(`Flat-Glass Property Type: ${propText}`);
+        if (activeMode === "flat" || hasFlatSelected() || customFlatNotes) {
+          if (propText) bodyLines.push(`Flat-Glass Property Type: ${propText}`);
           if (customFlatNotes) bodyLines.push(`Flat-Glass Notes: ${customFlatNotes}`);
         }
 
         bodyLines.push(
           `Services: ${est.selectedNames.length ? est.selectedNames.join(", ") : "None selected"}`,
-          `Starting Estimate: $${est.total} (Subtotal $${est.subtotal}, 15% Bundle Discount -$${est.discount})`,
+          `Estimate: $${est.total} (Subtotal $${est.subtotal}, 15% Bundle Discount -$${est.discount})`,
           `General Notes & Preferred Availability: ${generalNotes || "None provided"}`,
           "",
           "Note: Studio bay location in West Hill, Regina is shared upon confirmation."
