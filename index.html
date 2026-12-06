@@ -799,8 +799,8 @@
             <input type="text" id="clientName" name="clientName" placeholder="Full name" required />
           </div>
           <div class="field">
-            <label for="clientEmail">Your Email or Phone</label>
-            <input type="text" id="clientEmail" name="clientEmail" placeholder="you@example.com or 306-555-0199" required />
+            <label for="clientPhone">Phone</label>
+            <input type="tel" id="clientPhone" name="clientPhone" placeholder="306-555-0199" required />
           </div>
         </div>
 
@@ -1114,7 +1114,7 @@
         formValidationBox.style.display = "none";
 
         const name = document.getElementById("clientName").value.trim();
-        const contact = document.getElementById("clientEmail").value.trim();
+        const phone = document.getElementById("clientPhone").value.trim();
         const generalNotes = document.getElementById("vehicleOrProject").value.trim();
         const customAutoNotes = autoCustomNotesInput.value.trim();
         const customFlatNotes = flatCustomNotesInput.value.trim();
@@ -1127,7 +1127,7 @@
           "West Hill Film & Protection - Booking & Estimate Request",
           "--------------------------------------------------------",
           `Name: ${name}`,
-          `Contact: ${contact}`
+          `Phone: ${phone}`
         ];
 
         if (activeMode === "auto" || anyAutoChecked || tierKey || customAutoNotes) {
