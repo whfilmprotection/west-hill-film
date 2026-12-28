@@ -198,9 +198,28 @@
       position: relative;
       border-radius: 14px;
       overflow: hidden;
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      border: 1px solid rgba(148, 163, 184, 0.35);
       background: #0b0e14;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.65),
+        0 0 28px rgba(56, 189, 248, 0.16);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .banner-frame:hover {
+      transform: translateY(-2px);
+      border-color: rgba(56, 189, 248, 0.55);
+      box-shadow:
+        0 22px 48px rgba(0, 0, 0, 0.72),
+        0 0 36px rgba(56, 189, 248, 0.24);
+    }
+
+    .banner-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, transparent 45%, rgba(7, 9, 14, 0.35) 100%);
     }
 
     .banner-frame img {
@@ -587,7 +606,7 @@
         <a class="brand" href="#home" aria-label="West Hill Film &amp; Protection Home">
           <div class="mark-wrap">
             <span class="mark-fallback" aria-hidden="true">WH</span>
-            <img class="mark-img" src="crest.png" alt="West Hill Film &amp; Protection Crest" onerror="this.style.display='none'" />
+            <img class="mark-img" src="IMG_9652.jpeg" alt="West Hill Film &amp; Protection Crest" onerror="this.style.display='none'" />
           </div>
           <div>
             <div class="brand-name">West Hill Film &amp; Protection</div>
@@ -630,7 +649,7 @@
     </header>
 
     <section class="panel">
-      <img class="hero-bg-logo" src="banner.jpg" alt="" aria-hidden="true" onerror="this.style.display='none'" />
+      <img class="hero-bg-logo" src="IMG_9652.jpeg" alt="" aria-hidden="true" onerror="this.style.display='none'" />
       <div class="hero-content">
         <div class="hero-showcase">
           <div>
@@ -650,7 +669,7 @@
 
           <div class="banner-frame" id="heroBannerFrame">
             <img
-              src="banner.jpg"
+              src="IMG_9652.jpeg"
               alt="West Hill Film &amp; Protection — Automotive, Commercial, Residential"
               onerror="document.getElementById('heroBannerFrame').style.display='none'"
             />
@@ -925,7 +944,7 @@
 
     <footer>
       <div class="footer-brand">
-        <img class="footer-crest" src="crest.png" alt="West Hill Film &amp; Protection Crest" onerror="this.style.display='none'" />
+        <img class="footer-crest" src="IMG_9652.jpeg" alt="West Hill Film &amp; Protection Crest" onerror="this.style.display='none'" />
         <div>
           <div><strong>West Hill Film &amp; Protection</strong> &bull; Located in Regina, SK</div>
           <div>Exact location details provided upon booking confirmation</div>
