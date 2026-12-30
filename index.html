@@ -721,9 +721,9 @@
             <div class="svc-card">
               <div>
                 <div class="svc-title">Rear-Window Automotive Tint</div>
-                <div class="svc-desc">Rates: Trucks $250, SUVs $280, Sedans/Coupes $300, Large SUVs / Vans (3rd row) $350 for curved rear glass &amp; tight decklids (no front side or full windshield tint).</div>
+                <div class="svc-desc">Rates: Trucks $300, Small SUVs $300, Sedans/Coupes $300, Large SUVs / Vans (3rd row) $350 for curved rear glass &amp; tight decklids (no front side or full windshield tint).</div>
               </div>
-              <div class="svc-price">Starting from $250</div>
+              <div class="svc-price">Starting from $300</div>
             </div>
             <div class="svc-card">
               <div>
@@ -840,7 +840,7 @@
               <select id="vehicleTier" name="vehicleTier">
                 <option value="" selected>Select...</option>
                 <option value="truck">Pickup Truck (Flat Rear Glass)</option>
-                <option value="suv">SUV / Crossover / Hatchback</option>
+                <option value="suv">Small SUV / Crossover / Hatchback</option>
                 <option value="sedan">Sedan / Coupe (Sloped Rear Glass)</option>
                 <option value="large_suv_van">Large SUV / Minivan (3rd Row Glass)</option>
               </select>
@@ -984,8 +984,8 @@
       // Standard pricing by vehicle type (0 until a vehicle type is selected)
       const VEHICLE_BASE_PRICING = {
         default:       { tint: 0, brow: 0, ppf: 0 },
-        truck:         { tint: 250, brow: 100, ppf: 350 },
-        suv:           { tint: 280, brow: 100, ppf: 350 },
+        truck:         { tint: 300, brow: 100, ppf: 350 },
+        suv:           { tint: 300, brow: 100, ppf: 350 },
         sedan:         { tint: 300, brow: 100, ppf: 350 },
         large_suv_van: { tint: 350, brow: 100, ppf: 350 }
       };
