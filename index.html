@@ -739,6 +739,13 @@
               </div>
               <div class="svc-price">Starting from $350</div>
             </div>
+            <div class="svc-card">
+              <div>
+                <div class="svc-title">Mobile Automotive Service (Heated Garage)</div>
+                <div class="svc-desc">Flat travel &amp; setup fee to come to your location. Garage must be well-lit and <strong>heated</strong> (required for winter installs).</div>
+              </div>
+              <div class="svc-price">$100 flat</div>
+            </div>
           </div>
         </div>
 
@@ -860,6 +867,10 @@
                 <div class="check-item">
                   <label><input type="checkbox" class="svc-check auto-svc-check" data-service="ppf" data-name="Exterior Windshield PPF" /> Exterior Windshield PPF</label>
                   <span class="svc-price" id="pricePpfLabel">$0</span>
+                </div>
+                <div class="check-item">
+                  <label><input type="checkbox" class="svc-check auto-svc-check" data-service="mobile" data-name="Mobile Service (Well-Lit, Heated Garage Required)" /> Mobile Service (well-lit, heated garage required)</label>
+                  <span class="svc-price" id="priceMobileLabel">$100</span>
                 </div>
               </div>
             </div>
@@ -983,11 +994,11 @@
 
       // Standard pricing by vehicle type (0 until a vehicle type is selected)
       const VEHICLE_BASE_PRICING = {
-        default:       { tint: 0, brow: 0, ppf: 0 },
-        truck:         { tint: 300, brow: 100, ppf: 350 },
-        suv:           { tint: 300, brow: 100, ppf: 350 },
-        sedan:         { tint: 300, brow: 100, ppf: 350 },
-        large_suv_van: { tint: 350, brow: 100, ppf: 350 }
+        default:       { tint: 0, brow: 0, ppf: 0, mobile: 100 },
+        truck:         { tint: 300, brow: 100, ppf: 350, mobile: 100 },
+        suv:           { tint: 300, brow: 100, ppf: 350, mobile: 100 },
+        sedan:         { tint: 300, brow: 100, ppf: 350, mobile: 100 },
+        large_suv_van: { tint: 350, brow: 100, ppf: 350, mobile: 100 }
       };
 
       const FLAT_MIN_CHARGE = 125;
@@ -1012,6 +1023,7 @@
       const priceTintLabel = document.getElementById("priceTintLabel");
       const priceBrowLabel = document.getElementById("priceBrowLabel");
       const pricePpfLabel = document.getElementById("pricePpfLabel");
+      const priceMobileLabel = document.getElementById("priceMobileLabel");
 
       let activeMode = ""; // "auto" or "flat"
 
@@ -1045,6 +1057,7 @@
         priceTintLabel.textContent = `$${rates.tint}`;
         priceBrowLabel.textContent = `$${rates.brow}`;
         pricePpfLabel.textContent = `$${rates.ppf}`;
+        priceMobileLabel.textContent = `$${rates.mobile}`;
 
         let selectedCount = 0;
         let subtotal = 0;
