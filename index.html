@@ -1060,6 +1060,8 @@
         priceMobileLabel.textContent = `$${rates.mobile}`;
 
         let selectedCount = 0;
+        let discountableCount = 0;
+        let discountableSubtotal = 0;
         let subtotal = 0;
         const selectedNames = [];
 
@@ -1084,11 +1086,15 @@
             const svcType = cb.dataset.service;
             const itemPrice = rates[svcType] || 0;
             subtotal += itemPrice;
+            if (svcType !== "mobile") {
+              discountableCount += 1;
+              discountableSubtotal += itemPrice;
+            }
             selectedNames.push(`${cb.dataset.name} ($${itemPrice})`);
           });
         }
 
-        const discount = (activeMode === "auto" && tierKey && selectedCount >= 2) ? roundNice(subtotal * 0.10) : 0;
+        const discount = (activeMode === "auto" && tierKey && discountableCount >= 2) ? roundNice(discountableSubtotal * 0.10) : 0;
         const total = subtotal - discount;
 
         subtotalVal.textContent = `$${subtotal}`;
